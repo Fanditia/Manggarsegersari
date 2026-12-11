@@ -2,6 +2,11 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\RegisterController;
+use App\Models\User;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -14,6 +19,113 @@ Route::middleware('guest')->group(function () {
 
     Route::get('register', [RegisterController::class, 'create'])->name('register');
     Route::post('/register', [RegisterController::class, 'store']);
+
+    // Alur Lupa Kata Sandi (OTP 3 Langkah)
+    Route::get('/forgot-password', function () {
+        return view('auth.forgot-password');
+    })->name('password.request');
+
+    Route::post('/forgot-password/send-otp', function (Request $request) {
+        $request->validate([
+            'email' => ['required', 'email', 'exists:users,email'],
+        ], [
+            'email.required' => 'Alamat email wajib diisi.',
+            'email.email' => 'Format alamat email tidak valid.',
+            'email.exists' => 'Email belum terdaftar di sistem.',
+        ]);
+
+        $otp = (string) random_int(100000, 999999);
+        $expiresAt = now()->addMinutes(3)->timestamp;
+
+        session([
+            'otp_email' => $request->email,
+            'otp_code' => $otp,
+            'otp_expires_at' => $expiresAt,
+            'otp_verified' => false,
+        ]);
+
+        Log::info("OTP reset password untuk {$request->email}: {$otp}");
+
+        if (!in_array(config('mail.default'), ['log', 'array'], true)) {
+            Mail::raw("Kode OTP reset kata sandi Manggarsegersari Anda adalah: {$otp} (berlaku 3 menit).", function ($message) use ($request) {
+                $message->to($request->email)->subject('Kode Verifikasi OTP - Manggarsegersari');
+            });
+        }
+
+        $flash = ['status' => 'Kode OTP telah dikirim ke email Anda.'];
+        if (app()->environment('local')) {
+            $flash['debug_otp'] = $otp;
+        }
+
+        return redirect('/forgot-password/verify')->with($flash);
+    })->name('password.otp.send');
+
+    Route::get('/forgot-password/verify', function () {
+        if (!session('otp_email') || !session('otp_expires_at')) {
+            return redirect('/forgot-password');
+        }
+
+        $remainingSeconds = max(0, (int) session('otp_expires_at') - now()->timestamp);
+
+        return view('auth.verify-otp', compact('remainingSeconds'));
+    })->name('password.otp.verify.form');
+
+    Route::post('/forgot-password/verify', function (Request $request) {
+        $request->validate([
+            'otp' => ['required', 'digits:6'],
+        ], [
+            'otp.required' => 'Masukkan 6 digit kode verifikasi.',
+            'otp.digits' => 'Kode verifikasi harus terdiri dari 6 angka.',
+        ]);
+
+        $expiresAt = (int) session('otp_expires_at', 0);
+        if (now()->timestamp > $expiresAt) {
+            return back()->withErrors(['otp' => 'Kode OTP sudah kedaluwarsa. Silakan kirim ulang OTP.']);
+        }
+
+        if ($request->otp !== (string) session('otp_code')) {
+            return back()->withErrors(['otp' => 'Kode OTP tidak sesuai.']);
+        }
+
+        session(['otp_verified' => true]);
+
+        return redirect('/forgot-password/reset');
+    })->name('password.otp.verify');
+
+    Route::get('/forgot-password/reset', function () {
+        if (!session('otp_email') || !session('otp_verified')) {
+            return redirect('/forgot-password');
+        }
+
+        return view('auth.reset-password-otp');
+    })->name('password.otp.reset.form');
+
+    Route::post('/forgot-password/reset', function (Request $request) {
+        if (!session('otp_email') || !session('otp_verified')) {
+            return redirect('/forgot-password');
+        }
+
+        $request->validate([
+            'password' => ['required', 'string', 'min:8', 'confirmed'],
+        ], [
+            'password.required' => 'Kata sandi baru wajib diisi.',
+            'password.min' => 'Kata sandi baru minimal 8 karakter.',
+            'password.confirmed' => 'Konfirmasi kata sandi tidak cocok.',
+        ]);
+
+        $user = User::where('email', session('otp_email'))->first();
+        if (!$user) {
+            return redirect('/forgot-password')->withErrors(['email' => 'Akun tidak ditemukan.']);
+        }
+
+        $user->update([
+            'password' => Hash::make($request->password),
+        ]);
+
+        session()->forget(['otp_email', 'otp_code', 'otp_expires_at', 'otp_verified']);
+
+        return redirect('/login')->with('status', 'Kata sandi berhasil diperbarui. Silakan masuk.');
+    })->name('password.otp.update');
 });
 
 Route::post('/logout', [AuthController::class, 'logout'])

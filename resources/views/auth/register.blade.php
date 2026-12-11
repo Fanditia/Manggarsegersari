@@ -386,15 +386,15 @@
                                     </svg>
                                 </span>
                                 <input
-                                    id="name"
-                                    type="text"
-                                    name="name"
-                                    class="form-control"
-                                    value="{{ old('name') }}"
-                                    placeholder="Masukkan nama lengkap"
-                                    required
-                                    autofocus
-                                >
+    id="name"
+    type="text"
+    name="nama"
+    class="form-control"
+    value="{{ old('nama') }}"
+    placeholder="Masukkan nama lengkap"
+    required
+    autofocus
+>
                             </div>
                         </div>
 
