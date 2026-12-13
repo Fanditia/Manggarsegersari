@@ -35,7 +35,7 @@ class User extends Authenticatable
     {
         return [
             'email_verified_at' => 'datetime',
-            'passwprd' => 'hashed',
+            'password' => 'hashed',
         ];
     }
 
@@ -55,7 +55,7 @@ class User extends Authenticatable
             }
         if ($this->role === self::ROLE_PENGOVEN) 
             {
-                return '/pengoven/home';
+                return '/pengoven/dashboard';
                 }
     return '/';
     }
