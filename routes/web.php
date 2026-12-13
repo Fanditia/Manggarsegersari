@@ -4,51 +4,41 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\RegisterController;
 use App\Models\User;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return redirect('/login');
-});
+Route::get('/', fn () => redirect('/login'));
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [AuthController::class, 'login']);
-
-    Route::get('register', [RegisterController::class, 'create'])->name('register');
+    Route::get('/register', [RegisterController::class, 'create'])->name('register');
     Route::post('/register', [RegisterController::class, 'store']);
 
-    // Alur Lupa Kata Sandi (OTP 3 Langkah)
-    Route::get('/forgot-password', function () {
-        return view('auth.forgot-password');
-    })->name('password.request');
+    Route::get('/forgot-password', fn () => view('auth.forgot-password'))->name('password.request');
 
     Route::post('/forgot-password/send-otp', function (Request $request) {
         $request->validate([
             'email' => ['required', 'email', 'exists:users,email'],
         ], [
             'email.required' => 'Alamat email wajib diisi.',
-            'email.email' => 'Format alamat email tidak valid.',
-            'email.exists' => 'Email belum terdaftar di sistem.',
+            'email.email'    => 'Format alamat email tidak valid.',
+            'email.exists'   => 'Email belum terdaftar di sistem.',
         ]);
 
         $otp = (string) random_int(100000, 999999);
-        $expiresAt = now()->addMinutes(3)->timestamp;
-
         session([
-            'otp_email' => $request->email,
-            'otp_code' => $otp,
-            'otp_expires_at' => $expiresAt,
-            'otp_verified' => false,
+            'otp_email'      => $request->email,
+            'otp_code'       => $otp,
+            'otp_expires_at' => now()->addMinutes(3)->timestamp,
+            'otp_verified'   => false,
         ]);
 
         Log::info("OTP reset password untuk {$request->email}: {$otp}");
-
         if (!in_array(config('mail.default'), ['log', 'array'], true)) {
-            Mail::raw("Kode OTP reset kata sandi Manggarsegersari Anda adalah: {$otp} (berlaku 3 menit).", function ($message) use ($request) {
-                $message->to($request->email)->subject('Kode Verifikasi OTP - Manggarsegersari');
+            Mail::raw("Kode OTP reset kata sandi Manggarsegersari Anda adalah: {$otp} (berlaku 3 menit).", function ($m) use ($request) {
+                $m->to($request->email)->subject('Kode Verifikasi OTP - Manggarsegersari');
             });
         }
 
@@ -64,9 +54,7 @@ Route::middleware('guest')->group(function () {
         if (!session('otp_email') || !session('otp_expires_at')) {
             return redirect('/forgot-password');
         }
-
         $remainingSeconds = max(0, (int) session('otp_expires_at') - now()->timestamp);
-
         return view('auth.verify-otp', compact('remainingSeconds'));
     })->name('password.otp.verify.form');
 
@@ -75,19 +63,20 @@ Route::middleware('guest')->group(function () {
             'otp' => ['required', 'digits:6'],
         ], [
             'otp.required' => 'Masukkan 6 digit kode verifikasi.',
-            'otp.digits' => 'Kode verifikasi harus terdiri dari 6 angka.',
+            'otp.digits'   => 'Kode verifikasi harus terdiri dari 6 angka.',
         ]);
 
-        $expiresAt = (int) session('otp_expires_at', 0);
-        if (now()->timestamp > $expiresAt) {
+        if (now()->timestamp > (int) session('otp_expires_at', 0)) {
             return back()->withErrors(['otp' => 'Kode OTP sudah kedaluwarsa. Silakan kirim ulang OTP.']);
         }
-
         if ($request->otp !== (string) session('otp_code')) {
             return back()->withErrors(['otp' => 'Kode OTP tidak sesuai.']);
         }
 
-        session(['otp_verified' => true]);
+        session([
+            'otp_verified'         => true,
+            'reset_password_email' => session('otp_email'),
+        ]);
 
         return redirect('/forgot-password/reset');
     })->name('password.otp.verify');
@@ -96,8 +85,8 @@ Route::middleware('guest')->group(function () {
         if (!session('otp_email') || !session('otp_verified')) {
             return redirect('/forgot-password');
         }
-
-        return view('auth.reset-password-otp');
+        
+        return view('auth.reset-password');
     })->name('password.otp.reset.form');
 
     Route::post('/forgot-password/reset', function (Request $request) {
@@ -108,8 +97,8 @@ Route::middleware('guest')->group(function () {
         $request->validate([
             'password' => ['required', 'string', 'min:8', 'confirmed'],
         ], [
-            'password.required' => 'Kata sandi baru wajib diisi.',
-            'password.min' => 'Kata sandi baru minimal 8 karakter.',
+            'password.required'  => 'Kata sandi baru wajib diisi.',
+            'password.min'       => 'Kata sandi baru minimal 8 karakter.',
             'password.confirmed' => 'Konfirmasi kata sandi tidak cocok.',
         ]);
 
@@ -118,22 +107,22 @@ Route::middleware('guest')->group(function () {
             return redirect('/forgot-password')->withErrors(['email' => 'Akun tidak ditemukan.']);
         }
 
-        $user->update([
-            'password' => Hash::make($request->password),
-        ]);
-
-        session()->forget(['otp_email', 'otp_code', 'otp_expires_at', 'otp_verified']);
+        $user->update(['password' => $request->password]);
+        session()->forget(['otp_email', 'otp_code', 'otp_expires_at', 'otp_verified', 'reset_password_email']);
 
         return redirect('/login')->with('status', 'Kata sandi berhasil diperbarui. Silakan masuk.');
     })->name('password.otp.update');
 });
 
-Route::post('/logout', [AuthController::class, 'logout'])
-->middleware('auth')
-->name('logout');
+Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
 
-Route::middleware(['auth', 'role:pengoven'])->group(function (){
-    Route::get('/pengoven/home', function() {
-        return view ('dashboard.pengoven');
-    })->name('pengoven.home');
-});
+Route::middleware('auth')->get('/dashboard', function (Request $request) {
+    $target = method_exists($request->user(), 'getDashboardUrl') ? $request->user()->getDashboardUrl() : '/pengoven/home';
+    return redirect($target === '/dashboard' ? '/pengoven/home' : $target);
+})->name('dashboard');
+
+Route::middleware(['auth', 'role:supervisor'])->get('/supervisor/dashboard', function () {
+    return view()->exists('dashboard.supervisor') ? view('dashboard.supervisor') : 'Dashboard Supervisor';
+})->name('supervisor.dashboard');
+
+Route::middleware(['auth', 'role:pengoven'])->get('/pengoven/home', fn () => view('dashboard.pengoven'))->name('pengoven.home');

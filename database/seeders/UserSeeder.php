@@ -10,20 +10,19 @@ class UserSeeder extends Seeder
 {
     public function run()
     {
-        $defaultPassword = bcrypt('password123');
 
         $users = [
             [
                 'name' => 'Supervisor',
                 'email' => 'supervisor@manggarsegersari.com',
                 'role' => User::ROLE_SUPERVISOR,
-                'password' => bcrypt('supervisor123'),
+                'password' => ('supervisor123'),
             ],
             [
                 'name' => 'Pengoven',
                 'email' => 'pengoven@manggarsegersari.com',
                 'role' => User::ROLE_PENGOVEN,
-                'password' => bcrypt('pengoven123'),
+                'password' => ('pengoven123'),
             ],
         ];
 
@@ -39,7 +38,7 @@ class UserSeeder extends Seeder
                     'name' => $data['name'],
                     'role' => $data['role'],
                     'company_name' => 'Manggarsegersari',
-                    'password' => $data['password'] ?? $defaultPassword,
+                    'password' => $data['password']
                 ]
             );
         }
