@@ -6,5 +6,6 @@ use Illuminate\Database\Eloquent\Model;
 
 class KategoriTransaksi extends Model
 {
+    protected $table = 'kategori_transaksi'; 
     protected $fillable = ['nama', 'jenis'];
 }
