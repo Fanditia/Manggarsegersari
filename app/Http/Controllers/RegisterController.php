@@ -21,12 +21,13 @@ class RegisterController extends Controller
             'nama' => 'required|string|max:100',
             'email' => 'required|string|email|max:150|unique:users,email',
             'phone' => ['required', 'regex:/^[0-9+\-\s]{9,20}$/'],
-            'company_name' => 'required|string|max:150',
             'password' => 'required|string|min:8|confirmed',
         ], [
+            'nama.required' => 'Nama lengkap wajib diisi',
             'email.unique' => 'Email sudah terdaftar. Silahkan masuk.',
             'phone.regex' => 'Nomor telepon tidak valid.',
             'password.min' => 'Kata sandi minimal 8 karakter',
+            'password.confirmed' => 'Konfirmasi kata sandi tidak cocok',
         ]);
         if (!str_ends_with($data['email'], '@manggarsegersari.com')) {
             return $this->tolakEmail(
@@ -38,15 +39,15 @@ class RegisterController extends Controller
         
         if (!$allowed || !in_array($allowed->role, $allowedRoles, true)) {
             return $this->tolakEmail(
-                $request, 'Akun email ini tidak diizinkan mendaftar.'
+                $request, 'Akun email ini tidak diizinkan mendaftar. Hubungi Supervisor untuk penambahan akses'
             );
         }
         $user = User::create([
-            'nama' => $data['nama'],
+            'name' => $data['nama'],
             'email' => $data['email'],
             'phone' => $data['phone'],
-            'company_name' => $data['company_name'],
             'role' => $allowed->role,
+            'password' => $data['password'],
         ]);
 
         Auth::login($user);

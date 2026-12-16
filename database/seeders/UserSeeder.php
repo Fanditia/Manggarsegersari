@@ -37,7 +37,6 @@ class UserSeeder extends Seeder
                 [
                     'name' => $data['name'],
                     'role' => $data['role'],
-                    'company_name' => 'Manggarsegersari',
                     'password' => $data['password']
                 ]
             );
