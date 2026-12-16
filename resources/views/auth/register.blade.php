@@ -188,6 +188,10 @@
             min-width: 0;
         }
 
+        .form-group.full-width {
+            grid-column: 1/ -1;
+        }
+
         .form-label {
             display: block;
             font-size: 12.5px;
@@ -361,8 +365,8 @@
 
             <div class="form-wrapper">
                 <div class="auth-heading">
-                    <h1>Daftar Akun Baru</h1>
-                    <p>Daftarkan diri anda untuk mencatat dan memantau<br>administrasi, keuangan, dan manajemen stok</p>
+                    <h1>Daftar Akun Staff</h1>
+                    <p><p>Registrasi khusus untuk <strong>Supervisor</strong> dan <strong>Pengoven</strong><br>internal Manggarsegersari.</p></p>
                 </div>
 
                 @if ($errors->any())
@@ -404,8 +408,8 @@
                             <div class="input-box">
                                 <span class="input-icon-left">
                                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                        <rect x="2" y="4" width="20" height="16" rx="2"></rect>
-                                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                        <circle cx="12" cy="7" r="4"></circle>
                                     </svg>
                                 </span>
                                 <input
@@ -414,7 +418,7 @@
                                     name="email"
                                     class="form-control"
                                     value="{{ old('email') }}"
-                                    placeholder="Masukkan email"
+                                    placeholder="nama@manggarsegersari.com"
                                     required
                                 >
                             </div>
@@ -441,30 +445,7 @@
                             </div>
                         </div>
 
-                        {{-- 4. Nama Perusahaan --}}
-                        <div class="form-group">
-                            <label for="company_name" class="form-label">Nama Perusahaan</label>
-                            <div class="input-box">
-                                <span class="input-icon-left">
-                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                        <rect x="4" y="2" width="16" height="20" rx="2"></rect>
-                                        <path d="M9 22v-4h6v4"></path>
-                                        <path d="M8 6h.01M16 6h.01M12 6h.01M8 10h.01M16 10h.01M12 10h.01M8 14h.01M16 14h.01M12 14h.01"></path>
-                                    </svg>
-                                </span>
-                                <input
-                                    id="company_name"
-                                    type="text"
-                                    name="company_name"
-                                    class="form-control"
-                                    value="{{ old('company_name') }}"
-                                    placeholder="Masukkan nama perusahaan"
-                                    required
-                                >
-                            </div>
-                        </div>
-
-                        {{-- 5. Kata Sandi --}}
+                        {{-- 4. Kata Sandi --}}
                         <div class="form-group">
                             <label for="password" class="form-label">Kata Sandi</label>
                             <div class="input-box">
@@ -485,14 +466,14 @@
                             </div>
                         </div>
 
-                        {{-- 6. Konfirmasi Kata Sandi --}}
-                        <div class="form-group">
+                        {{-- 5. Konfirmasi Kata Sandi --}}
+                        <div class="form-group full-width">
                             <label for="password_confirmation" class="form-label">Konfirmasi Kata Sandi</label>
                             <div class="input-box">
                                 <span class="input-icon-left">
                                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                        <rect x="2" y="4" width="20" height="16" rx="2"></rect>
-                                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
                                     </svg>
                                 </span>
                                 <input

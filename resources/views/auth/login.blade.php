@@ -8,10 +8,6 @@
         $bgFiles = glob(public_path('images/Gula Semut*')) ?: glob(public_path('images/*gula*'));
         $bgUrl = !empty($bgFiles) ? asset('images/' . rawurlencode(basename($bgFiles[0]))) : asset('images/gula-semut.jpg');
 
-        $quickEmails = [
-            'manggarsegarasarai@gmail.com',
-            'manggarsegarasaraipengovenan@gmail.com',
-        ];
     @endphp
     <style>
         * {
@@ -457,29 +453,6 @@
                                 autofocus
                                 autocomplete="off"
                             >
-                            <button
-                                type="button"
-                                class="toggle-dropdown-btn"
-                                id="toggleEmailDropdown"
-                                aria-label="Pilih email tersimpan"
-                                aria-expanded="false"
-                            >
-                                <svg id="emailChevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <polyline points="6 9 12 15 18 9"></polyline>
-                                </svg>
-                            </button>
-                        </div>
-
-                        <div class="email-dropdown" id="emailDropdownMenu" role="listbox" aria-label="Daftar Email Cepat">
-                            @foreach ($quickEmails as $quickEmail)
-                                <button type="button" class="email-option" data-email="{{ $quickEmail }}">
-                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                                        <circle cx="12" cy="7" r="4"></circle>
-                                    </svg>
-                                    <span>{{ $quickEmail }}</span>
-                                </button>
-                            @endforeach
                         </div>
                     </div>
 
@@ -549,7 +522,6 @@
 
             const dropdownGroup = document.getElementById('emailDropdownGroup');
             const emailInput = document.getElementById('email');
-            const toggleDropdownBtn = document.getElementById('toggleEmailDropdown');
             const dropdownMenu = document.getElementById('emailDropdownMenu');
             const emailChevron = document.getElementById('emailChevron');
             const emailOptions = document.querySelectorAll('.email-option');
