@@ -3,52 +3,346 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'Admin Manggarsegersari')</title>
+    <title>@yield('title', 'Manggarsegersari')</title>
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
     <style>
-        body { background-color: #f8f9fa; }
-        .sidebar { min-height: 100vh; background-color: #212529; color: white; padding-top: 20px; }
-        .sidebar a { color: #adb5bd; text-decoration: none; padding: 10px 15px; display: block; }
-        .sidebar a:hover, .sidebar a.active { background-color: #ffc107; color: #000; border-radius: 5px; }
-        .content { padding: 20px; }
+        :root {
+            --sidebar-bg: #1a1a1a;
+            --sidebar-hover: #2d2d2d;
+            --sidebar-active: #f59e0b;
+            --sidebar-text: #d1d5db;
+        }
+        
+        body {
+            background-color: #f3f4f6;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .sidebar {
+            background-color: var(--sidebar-bg);
+            min-height: 100vh;
+            color: white;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .sidebar-header {
+            padding: 20px;
+            border-bottom: 1px solid #374151;
+            text-align: center;
+        }
+        
+        .sidebar-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 5px;
+        }
+        
+        .sidebar-logo-icon {
+            background-color: var(--sidebar-active);
+            color: #000;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        .sidebar-logo-text {
+            text-align: left;
+        }
+        
+        .sidebar-logo-text h5 {
+            margin: 0;
+            font-size: 16px;
+            font-weight: bold;
+            color: white;
+        }
+        
+        .sidebar-logo-text small {
+            color: var(--sidebar-text);
+            font-size: 11px;
+        }
+        
+        .sidebar-menu {
+            flex: 1;
+            padding: 15px 10px;
+        }
+        
+        .sidebar-menu a {
+            color: var(--sidebar-text);
+            text-decoration: none;
+            padding: 12px 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-radius: 8px;
+            margin-bottom: 5px;
+            transition: all 0.2s;
+            font-size: 14px;
+        }
+        
+        .sidebar-menu a:hover {
+            background-color: var(--sidebar-hover);
+            color: white;
+        }
+        
+        .sidebar-menu a.active {
+            background-color: var(--sidebar-active);
+            color: #000;
+            font-weight: 600;
+        }
+        
+        .sidebar-menu a i {
+            font-size: 18px;
+        }
+        
+        .sidebar-footer {
+            padding: 15px 20px;
+            border-top: 1px solid #374151;
+            background-color: #111827;
+        }
+        
+        .sidebar-footer .status-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 12px;
+        }
+        
+        .sidebar-footer .status-info .label {
+            color: var(--sidebar-text);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        
+        .sidebar-footer .status-info .status {
+            color: #10b981;
+        }
+        
+        .sidebar-footer .btn-logout {
+            width: 100%;
+            background-color: transparent;
+            border: 1px solid #ef4444;
+            color: #ef4444;
+            padding: 8px;
+            border-radius: 6px;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        
+        .sidebar-footer .btn-logout:hover {
+            background-color: #ef4444;
+            color: white;
+        }
+        
+        .main-content {
+            padding: 0;
+            min-height: 100vh;
+        }
+        
+        .topbar {
+            background-color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .topbar-title h4 {
+            margin: 0;
+            font-weight: 600;
+            color: #1f2937;
+        }
+        
+        .topbar-title small {
+            color: #6b7280;
+            font-size: 12px;
+        }
+        
+        .topbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .btn-download {
+            background-color: white;
+            border: 1px solid #d1d5db;
+            padding: 8px 15px;
+            border-radius: 6px;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #374151;
+            text-decoration: none;
+        }
+        
+        .btn-download:hover {
+            background-color: #f9fafb;
+        }
+        
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 5px 15px;
+            border-radius: 20px;
+            background-color: #f3f4f6;
+            cursor: pointer;
+        }
+        
+        .user-avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background-color: var(--sidebar-active);
+            color: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        .user-info {
+            line-height: 1.2;
+        }
+        
+        .user-info .name {
+            font-weight: 600;
+            font-size: 13px;
+            color: #1f2937;
+        }
+        
+        .user-info .role {
+            font-size: 11px;
+            color: #6b7280;
+        }
+        
+        .content-area {
+            padding: 30px;
+        }
+        
+        .alert-success {
+            background-color: #d1fae5;
+            border-color: #10b981;
+            color: #065f46;
+        }
+        
+        .alert-danger {
+            background-color: #fee2e2;
+            border-color: #ef4444;
+            color: #991b1b;
+        }
     </style>
 </head>
 <body>
     <div class="container-fluid">
         <div class="row">
             <!-- Sidebar -->
-            <nav class="col-md-2 d-none d-md-block sidebar">
-                <h4 class="text-center text-warning mb-4">Manggarsegersari</h4>
-                <a href="/produk" class="{{ request()->is('produk*') ? 'active' : '' }}">📦 Produk</a>
-                <a href="/mitra" class="{{ request()->is('mitra*') ? 'active' : '' }}">🤝 Mitra</a>
-                <a href="/kategori-transaksi" class="{{ request()->is('kategori-transaksi*') ? 'active' : '' }}">📂 Kategori Transaksi</a>
-                <hr>
-                <a href="/" class="text-danger">🏠 Ke Landing Page</a>
+            <nav class="col-md-2 sidebar">
+                <div class="sidebar-header">
+                    <div class="sidebar-logo">
+                        <div class="sidebar-logo-icon">MSS</div>
+                        <div class="sidebar-logo-text">
+                            <h5>Manggarsegersari</h5>
+                            <small>Gula Semut Cilongok</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="sidebar-menu">
+                    <a href="/" class="{{ request()->is('/') ? 'active' : '' }}">
+                        <i class="bi bi-house-door-fill"></i> Beranda
+                    </a>
+                    <a href="/produk" class="{{ request()->is('produk*') ? 'active' : '' }}">
+                        <i class="bi bi-box-seam-fill"></i> Manajemen Stok
+                    </a>
+                    <a href="/po" class="{{ request()->is('po*') ? 'active' : '' }}">
+                        <i class="bi bi-truck"></i> Pesanan & PO Buyer
+                    </a>
+                    <a href="/mitra" class="{{ request()->is('mitra*') ? 'active' : '' }}">
+                        <i class="bi bi-people-fill"></i> Administrasi & Mitra
+                    </a>
+                </div>
+                
+                <div class="sidebar-footer">
+                    <div class="status-info">
+                        <span class="label">KONEKSI SERVER</span>
+                        <span class="status">Status Aktif</span>
+                    </div>
+                    <a href="/logout" class="btn-logout">
+                        <i class="bi bi-box-arrow-right"></i> Keluar
+                    </a>
+                </div>
             </nav>
 
             <!-- Main Content -->
-            <main class="col-md-10 ms-sm-auto content">
-                <h2>@yield('page-title', 'Dashboard')</h2>
-                <hr>
-                
-                @if(session('success'))
-                    <div class="alert alert-success">{{ session('success') }}</div>
-                @endif
-                @if($errors->any())
-                    <div class="alert alert-danger">
-                        <ul class="mb-0">
-                            @foreach($errors->all() as $error)
-                                <li>{{ $error }}</li>
-                            @endforeach
-                        </ul>
+            <main class="col-md-10 main-content">
+                <!-- Topbar -->
+                <div class="topbar">
+                    <div class="topbar-title">
+                        <h4>@yield('page-title', 'Beranda')</h4>
+                        <small>Minggu, 25 Oktober 2026 | Pabrik Cilongok</small>
                     </div>
-                @endif
+                    <div class="topbar-actions">
+                        <a href="#" class="btn-download">
+                            <i class="bi bi-download"></i> Unduh laporan Pdf/Excel
+                        </a>
+                        <div class="user-profile">
+                            <div class="user-avatar">MA</div>
+                            <div class="user-info">
+                                <div class="name">Mas Ade</div>
+                                <div class="role">Mandor/Operasional</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
-                @yield('content')
+                <!-- Content Area -->
+                <div class="content-area">
+                    @if(session('success'))
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            {{ session('success') }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    @endif
+                    
+                    @if($errors->any())
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            <ul class="mb-0">
+                                @foreach($errors->all() as $error)
+                                    <li>{{ $error }}</li>
+                                @endforeach
+                            </ul>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    @endif
+
+                    @yield('content')
+                </div>
             </main>
         </div>
     </div>
+    
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
