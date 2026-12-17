@@ -1,59 +1,56 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Manggarsegersari — Sistem Pencatatan Operasional, Manajemen Stok dan Pemasaran Gula Semut Cilongok.
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+[![Laravel](https://img.shields.io/badge/Laravel-12.x-FF2D20?style=flat-square&logo=laravel)](https://laravel.com)
+[![PHP](https://img.shields.io/badge/PHP-8.3+-777BB4?style=flat-square&logo=php)](https://www.php.net)
+[![MySQL](https://img.shields.io/badge/MySQL-8.0-4479A1?style=flat-square&logo=mysql)](https://www.mysql.com)
 
-## About Laravel
+> **Tugas Besar Pengembangan Aplikasi Website (PAW) — Kelompok 5**
+> Program Studi Sistem Informasi, Universitas Telkom — 2026
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 🏭 Tentang Proyek
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+**Manggarsegersari** adalah sistem pencatatan operasional, manajemen stok dan pemasaran berbasis web untuk UD Manggarsegersari, produsen gula semut organik di Desa Kasegeran, Cilongok, Banyumas. Sistem ini mendigitalisasi pencatatan operasional, manajemen stok, pemenuhan Purchase Order (PO), dan promosi produk yang sebelumnya masih dilakukan secara manual menggunakan Excel.
 
-## Learning Laravel
+### 🎯 Tujuan
+- Mengurangi kesalahan pencatatan manual antara bagian pemasak dan pengoven
+- Memusatkan data produksi, stok, PO buyer, dan transaksi keuangan
+- Menyediakan landing page publik untuk promosi produk gula semut
+- Mendukung pencapaian SDG 8, 9, dan 12
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+---
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## 👥 Anggota Kelompok
 
-## Laravel Sponsors
+| Nama | NIM | Peran | Milestone |
+|------|-----|-------|-----------|
+| **Inggar Ananda Safitrie** | 109062500099 | Auth & Role System | M1, M6 |
+| **Kayla Nur Ramadhani** | 109062500101 | Produksi & Pengovenan | M3, M4 |
+| **Fanditia Surya Kholik** | 109062500044 | QA & Master Data | M2, M8 |
+| **Muhammad Rakhi Surya Wirdiyan** | 2211103123 | PO Buyer & Landing Page | M5, M7 |
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+---
 
-### Premium Partners
+## 🗺️ Struktur Milestone
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+| Milestone | Deskripsi | PIC |
+|-----------|-----------|-----|
+| **M1** | Autentikasi, Role (Supervisor/Pengoven), OTP Lupa Password | Inggar |
+| **M2** | Master Data (Produk, Mitra, Pekerja, Kategori Transaksi) + Landing Page | Fandi |
+| **M3** | Pencatatan Bahan Baku Masuk & Produksi Harian | Kayla |
+| **M4** | Input Pengovenan & Verifikasi Supervisor | Kayla |
+| **M5** | Pesanan & PO Buyer (B2B/Ekspor) | Rakhi |
+| **M6** | Dashboard Supervisor (Widget & Laporan) | Inggar |
+| **M7** | Landing Page Publik (Artikel, Katalog, Kontak) | Rakhi |
+| **M8** | Integrasi Final, QA, dan Deployment | Fandi |
 
-## Contributing
+---
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## 🛠️ Teknologi
 
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+- **Backend:** Laravel 12 (PHP 8.3+)
+- **Database:** MySQL (via Laragon)
+- **Frontend:** Blade Template + Bootstrap 5
+- **Version Control:** Git & GitHub
+- **Local Server:** Laragon
