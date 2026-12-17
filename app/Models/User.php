@@ -54,7 +54,7 @@ class User extends Authenticatable
             }
         if ($this->role === self::ROLE_PENGOVEN) 
             {
-                return '/pengoven/dashboard';
+                return '/pengoven/home';
                 }
     return '/';
     }
