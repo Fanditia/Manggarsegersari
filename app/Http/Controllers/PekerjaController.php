@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StorePekerjaRequest;
 use App\Models\Pekerja;
-use GrahamCampbell\ResultType\Success;
 use Illuminate\Http\Request;
 
 class PekerjaController extends Controller
@@ -31,7 +30,7 @@ class PekerjaController extends Controller
      */
     public function store(StorePekerjaRequest $request)
     {
-        Pekerja::creat($request->validated());
+        Pekerja::create($request->validated());
         return redirect()->route('pekerja.index')->with('success', 'Pekerja berhasil ditambah');
     }
 

@@ -296,6 +296,9 @@
                     <a href="/produk" class="{{ request()->is('produk*') ? 'active' : '' }}">
                         <i class="bi bi-box-seam-fill"></i> Manajemen Stok
                     </a>
+                    <a href="/pekerja" class="{{ request()->is('pekerja*') ? 'active' : '' }}">
+                        <i class="bi bi-person-badge-fill"></i> Data Pekerja
+                    </a>
                     <a href="/po" class="{{ request()->is('po*') ? 'active' : '' }}">
                         <i class="bi bi-truck"></i> Pesanan & PO Buyer
                     </a>
@@ -309,9 +312,12 @@
                         <span class="label">KONEKSI SERVER</span>
                         <span class="status">Status Aktif</span>
                     </div>
-                    <a href="/logout" class="btn-logout">
-                        <i class="bi bi-box-arrow-right"></i> Keluar
-                    </a>
+                    <form action="{{ url('/logout') }}" method="POST" style="margin:0;">
+                        @csrf
+                        <button type="submit" class="btn-logout" style="width:100%; text-align:left; background:transparent; border:1px solid #ef4444; color:#ef4444; padding:8px; border-radius:6px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px; font-size:13px;">
+                            <i class="bi bi-box-arrow-right"></i> Keluar
+                        </button>
+                    </form>
                 </div>
             </nav>
 
@@ -321,7 +327,7 @@
                 <div class="topbar">
                     <div class="topbar-title">
                         <h4>@yield('page-title', 'Beranda')</h4>
-                        <small>Minggu, 25 Oktober 2026 | Pabrik Cilongok</small>
+                        <small>{{ now()->translatedFormat('l, d F Y') }} | Pabrik Cilongok </small>
                     </div>
                     <div class="topbar-actions">
                         <a href="#" class="btn-download">

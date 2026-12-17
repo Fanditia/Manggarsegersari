@@ -7,11 +7,11 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('landing');
-});
+})->name('home');
 
 
 // Route M2
 Route::resource('produk', ProdukController::class);
 Route::resource('mitra', MitraController::class);
 Route::resource('kategori-transaksi', KategoriTransaksiController::class);
-route::resource('pekerja', PekerjaController::class);
+Route::resource('pekerja', PekerjaController::class);

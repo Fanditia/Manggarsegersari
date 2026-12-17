@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('pekerja', function (Blueprint $table) {
             $table->id();
             $table->string('nama', 100);
-            $table->enum('divisi', ['Dapur', 'Oven', 'Mixing']);
+            $table->enum('divisi', ['Dapur', 'Oven', 'Mixing', 'Packing', 'Muat']);
             $table->decimal('tarif_upah', 10, 2)->default(0);
             $table->boolean('aktif')->default(true);
             $table->timestamps();

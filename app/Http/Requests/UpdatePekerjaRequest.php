@@ -24,7 +24,7 @@ class UpdatePekerjaRequest extends FormRequest
     {
         return [
             'nama' => 'required|string|max:100',
-            'divisi' => 'required|in:Dapur,Oven,Mixing',
+            'divisi' => 'required|in:Dapur,Oven,Mixing,Packing,Muat',
             'tarif_upah' => 'required|numeric|min:0',
         ];
     }
