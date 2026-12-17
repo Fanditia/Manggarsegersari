@@ -59,6 +59,6 @@ class RegisterController extends Controller
     {
         return back()
         ->withErrors(['email' => $pesan])
-        ->onlyInput('name', 'email', 'phone', 'company_name');
+        ->onlyInput('nama', 'email', 'phone');
     }
 }
