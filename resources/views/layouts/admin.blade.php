@@ -290,21 +290,31 @@
                 </div>
                 
                 <div class="sidebar-menu">
-                    <a href="/" class="{{ request()->is('/') ? 'active' : '' }}">
+                    <a href="{{ route('dashboard') }}" class="{{ request()->is('dashboard') || request()->is('supervisor*') || request()->is('pengoven*') ? 'active' : '' }}">
                         <i class="bi bi-house-door-fill"></i> Beranda
                     </a>
-                    <a href="/produk" class="{{ request()->is('produk*') ? 'active' : '' }}">
-                        <i class="bi bi-box-seam-fill"></i> Manajemen Stok
-                    </a>
-                    <a href="/pekerja" class="{{ request()->is('pekerja*') ? 'active' : '' }}">
-                        <i class="bi bi-person-badge-fill"></i> Data Pekerja
-                    </a>
-                    <a href="/po" class="{{ request()->is('po*') ? 'active' : '' }}">
-                        <i class="bi bi-truck"></i> Pesanan & PO Buyer
-                    </a>
-                    <a href="/mitra" class="{{ request()->is('mitra*') ? 'active' : '' }}">
-                        <i class="bi bi-people-fill"></i> Administrasi & Mitra
-                    </a>
+
+                    @if(Auth::user()->role === 'supervisor')
+                        <a href="/produk" class="{{ request()->is('produk*') ? 'active' : '' }}">
+                            <i class="bi bi-box-seam-fill"></i> Manajemen Stok
+                        </a>
+                        <a href="/po" class="{{ request()->is('po*') ? 'active' : '' }}">
+                            <i class="bi bi-truck"></i> Pesanan & PO Buyer
+                        </a>
+                        <a href="/mitra" class="{{ request()->is('mitra*') ? 'active' : '' }}">
+                            <i class="bi bi-people-fill"></i> Administrasi & Mitra
+                        </a>
+                        <a href="/pekerja" class="{{ request()->is('pekerja*') ? 'active' : '' }}">
+                            <i class="bi bi-person-badge-fill"></i> Data Pekerja
+                        </a>
+                    @else
+                        <a href="/pengoven/rekap" class="{{ request()->is('pengoven/rekap*') ? 'active' : '' }}">
+                            <i class="bi bi-fire"></i> Rekap Pengovenan
+                        </a>
+                        <a href="/pengoven/riwayat" class="{{ request()->is('pengoven/riwayat*') ? 'active' : '' }}">
+                            <i class="bi bi-clock-history"></i> Riwayat Input
+                        </a>
+                    @endif
                 </div>
                 
                 <div class="sidebar-footer">
@@ -312,9 +322,9 @@
                         <span class="label">KONEKSI SERVER</span>
                         <span class="status">Status Aktif</span>
                     </div>
-                    <form action="{{ url('/logout') }}" method="POST" style="margin:0;">
+                    <form action="{{ route('logout') }}" method="POST" style="margin:0;">
                         @csrf
-                        <button type="submit" class="btn-logout" style="width:100%; text-align:left; background:transparent; border:1px solid #ef4444; color:#ef4444; padding:8px; border-radius:6px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px; font-size:13px;">
+                        <button type="submit" class="btn-logout">
                             <i class="bi bi-box-arrow-right"></i> Keluar
                         </button>
                     </form>
@@ -333,11 +343,20 @@
                         <a href="#" class="btn-download">
                             <i class="bi bi-download"></i> Unduh laporan Pdf/Excel
                         </a>
+                        @php
+                            $user = Auth::user();
+                            $inisial = strtoupper(substr($user->name ?? 'G', 0, 2));
+                            $roleLabel = match($user->role ?? null) {
+                                'supervisor' => 'Supervisor',
+                                'pengoven'   => 'Pengoven',
+                                default      => 'Staff',
+                            };
+                        @endphp
                         <div class="user-profile">
-                            <div class="user-avatar">MA</div>
+                            <div class="user-avatar">{{ $inisial }}</div>
                             <div class="user-info">
-                                <div class="name">Mas Ade</div>
-                                <div class="role">Mandor/Operasional</div>
+                                <div class="name">{{ $user->name ?? 'Guest' }}</div>
+                                <div class="role">{{ $roleLabel }}</div>
                             </div>
                         </div>
                     </div>
