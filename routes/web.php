@@ -1,15 +1,21 @@
 <?php
-
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\RegisterController;
+use App\Http\Controllers\ProdukController;
+use App\Http\Controllers\MitraController;
+use App\Http\Controllers\KategoriTransaksiController;
+use App\Http\Controllers\PekerjaController;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', fn () => redirect('/login'));
+Route::get('/', function () {
+    return view('landing');
+})->name('home');
 
+// Route M1
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [AuthController::class, 'login']);
@@ -85,7 +91,6 @@ Route::middleware('guest')->group(function () {
         if (!session('otp_email') || !session('otp_verified')) {
             return redirect('/forgot-password');
         }
-        
         return view('auth.reset-password');
     })->name('password.otp.reset.form');
 
@@ -126,3 +131,11 @@ Route::middleware(['auth', 'role:supervisor'])->get('/supervisor/dashboard', fun
 })->name('supervisor.dashboard');
 
 Route::middleware(['auth', 'role:pengoven'])->get('/pengoven/home', fn () => view('dashboard.pengoven'))->name('pengoven.home');
+
+// Route M2
+Route::middleware(['auth', 'role:supervisor'])->group(function () {
+Route::resource('produk', ProdukController::class);
+Route::resource('mitra', MitraController::class);
+Route::resource('kategori-transaksi', KategoriTransaksiController::class);
+Route::resource('pekerja', PekerjaController::class);
+});
