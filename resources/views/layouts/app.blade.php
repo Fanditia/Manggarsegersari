@@ -33,7 +33,7 @@
                 <i data-lucide="home" class="nav-icon"></i>
                 <span class="text-sm font-medium">Beranda</span>
             </a>
-            <a href="{{ route('production-stocks.index') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-lg sidebar-active">
+            <a href="{{ route('produksi-stok.index') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-lg sidebar-active">
                 <i data-lucide="package" class="nav-icon"></i>
                 <span class="text-sm font-medium">Manajemen Stok</span>
             </a>
