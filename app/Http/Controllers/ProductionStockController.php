@@ -10,7 +10,7 @@ class ProductionStockController extends Controller
     public function index()
     {
         $productions = ProductionStock::orderBy('tanggal', 'desc')->paginate(9);
-        return view('production-stocks.index', compact('productions'));
+        return view('produksi-stok.index', compact('productions'));
     }
 
     public function store(Request $request)
@@ -30,7 +30,7 @@ class ProductionStockController extends Controller
         $produksi = ProductionStock::create($validated);
         StockMutation::catatMutasi($produksi->id, $produksi->tanggal, $validated);
 
-        return redirect()->route('production-stocks.index')
+        return redirect()->route('produksi-stok.index')
             ->with('success', 'Produk baru berhasil disimpan ke daftar');
     }
 
@@ -38,13 +38,13 @@ class ProductionStockController extends Controller
     {
         $produksi = ProductionStock::findOrFail($id);
         $mutasi = StockMutation::where('production_stock_id', $id)->orderBy('tanggal', 'desc')->get();
-        return view('production-stocks.show', compact('produksi', 'mutasi'));
+        return view('produksi-stok.show', compact('produksi', 'mutasi'));
     }
 
     public function edit($id)
     {
         $produksi = ProductionStock::findOrFail($id);
-        return view('production-stocks.edit', compact('produksi'));
+        return view('produksi-stok.edit', compact('produksi'));
     }
 
     public function update(Request $request, $id)
@@ -65,7 +65,7 @@ class ProductionStockController extends Controller
 
         $produksi->update($validated);
 
-        return redirect()->route('production-stocks.index')
+        return redirect()->route('produksi-stok.index')
             ->with('success', 'Perubahan data Produk berhasil diperbarui');
     }
 
@@ -75,7 +75,7 @@ class ProductionStockController extends Controller
         StockMutation::where('production_stock_id', $id)->delete();
         $produksi->delete();
 
-        return redirect()->route('production-stocks.index')
+        return redirect()->route('produksi-stok.index')
             ->with('success', 'Data produksi berhasil dihapus dari daftar');
     }
 }
