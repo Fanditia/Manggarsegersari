@@ -5,6 +5,7 @@ use App\Http\Controllers\ProdukController;
 use App\Http\Controllers\MitraController;
 use App\Http\Controllers\KategoriTransaksiController;
 use App\Http\Controllers\PekerjaController;
+use App\Http\Controllers\ProductionStockController;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
@@ -134,8 +135,11 @@ Route::middleware(['auth', 'role:pengoven'])->get('/pengoven/home', fn () => vie
 
 // Route M2
 Route::middleware(['auth', 'role:supervisor'])->group(function () {
-Route::resource('produk', ProdukController::class);
-Route::resource('mitra', MitraController::class);
-Route::resource('kategori-transaksi', KategoriTransaksiController::class);
-Route::resource('pekerja', PekerjaController::class);
+    Route::resource('produk', ProdukController::class);
+    Route::resource('mitra', MitraController::class);
+    Route::resource('kategori-transaksi', KategoriTransaksiController::class);
+    Route::resource('pekerja', PekerjaController::class);
+
+    // Route M3 - Produksi Stok Harian
+    Route::resource('produksi-stok', ProductionStockController::class);
 });
