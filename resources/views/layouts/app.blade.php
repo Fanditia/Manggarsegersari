@@ -1,9 +1,8 @@
 @php
-    // Auto-detect file logo di folder public/images/
+    // Auto-detect file logo di public/images/ (aman buat nama file apa pun)
     $logoFiles = glob(public_path('images/Logo*')) ?: glob(public_path('images/*logo*'));
     $logoUrl = !empty($logoFiles) ? asset('images/' . rawurlencode(basename($logoFiles[0]))) : null;
 @endphp
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -24,15 +23,16 @@
 
 <div class="flex min-h-screen">
     <aside class="w-64 bg-[#0F5132] text-white flex flex-col fixed h-full">
+        <!-- LOGO (dibikin bulat sempurna + center) -->
         <div class="p-5 border-b border-[#0a3d26]">
             <div class="flex items-center gap-3">
-                @if($logoUrl)
-                    <div style="width:42px; height:42px; border-radius:50%; border:1.5px solid rgba(255,255,255,0.75); background:rgba(255,255,255,0.08); display:flex; align-items:center; justify-content:center; overflow:hidden; flex-shrink:0;">
-                        <img src="{{ $logoUrl }}" alt="Logo MASS" style="width:34px; height:34px; object-fit:contain;">
-                    </div>
-                @else
-                    <div class="w-10 h-10 bg-yellow-500 rounded-full flex items-center justify-center text-white font-bold text-sm">MSS</div>
-                @endif
+                <div class="w-11 h-11 rounded-full overflow-hidden bg-white/10 border border-white/40 flex items-center justify-center shrink-0">
+                    @if($logoUrl)
+                        <img src="{{ $logoUrl }}" alt="Logo MASS" class="w-8 h-8 object-contain">
+                    @else
+                        <span class="text-yellow-500 font-bold text-xs">MSS</span>
+                    @endif
+                </div>
                 <div>
                     <h1 class="font-bold text-yellow-500 text-base leading-tight">Manggarsegersari</h1>
                     <p class="text-[10px] text-gray-300">Gula Semut Cilongok</p>
@@ -49,11 +49,11 @@
                 <i data-lucide="package" class="nav-icon"></i>
                 <span class="text-sm font-medium">Manajemen Stok</span>
             </a>
-            <a href="#" onclick="showToast('Fitur Pesanan & PO Buyer akan segera hadir!')" class="flex items-center gap-3 px-4 py-2.5 rounded-lg hover:bg-[#0a3d26] transition text-white cursor-pointer">
+            <a href="#" onclick="showToast('Fitur Pesanan & PO Buyer akan segera hadir!'); return false;" class="flex items-center gap-3 px-4 py-2.5 rounded-lg hover:bg-[#0a3d26] transition text-white cursor-pointer">
                 <i data-lucide="bar-chart-3" class="nav-icon"></i>
                 <span class="text-sm font-medium">Pesanan & PO Buyer</span>
             </a>
-            <a href="#" onclick="showToast('Fitur Administrasi & Mitra akan segera hadir!')" class="flex items-center gap-3 px-4 py-2.5 rounded-lg hover:bg-[#0a3d26] transition text-white cursor-pointer">
+            <a href="#" onclick="showToast('Fitur Administrasi & Mitra akan segera hadir!'); return false;" class="flex items-center gap-3 px-4 py-2.5 rounded-lg hover:bg-[#0a3d26] transition text-white cursor-pointer">
                 <i data-lucide="users" class="nav-icon"></i>
                 <span class="text-sm font-medium">Administrasi & Mitra</span>
             </a>
@@ -139,19 +139,16 @@
     lucide.createIcons();
 
     let confirmCallback = null;
-
     function openConfirmModal(message, callback) {
         document.getElementById('confirmMessage').textContent = message;
         confirmCallback = callback;
         document.getElementById('confirmModal').classList.remove('hidden');
         lucide.createIcons();
     }
-
     function closeConfirmModal() {
         document.getElementById('confirmModal').classList.add('hidden');
         confirmCallback = null;
     }
-
     document.getElementById('confirmActionBtn').addEventListener('click', function() {
         if (confirmCallback) confirmCallback();
         closeConfirmModal();
@@ -165,10 +162,7 @@
         clearTimeout(toastTimeout);
         toastTimeout = setTimeout(() => closeToast(), 4000);
     }
-
-    function closeToast() {
-        document.getElementById('toast').classList.add('hidden');
-    }
+    function closeToast() { document.getElementById('toast').classList.add('hidden'); }
 
     document.getElementById('confirmModal').addEventListener('click', function(e) {
         if (e.target === this) closeConfirmModal();
