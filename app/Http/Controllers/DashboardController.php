@@ -85,7 +85,7 @@ class DashboardController extends Controller
             ],
         ];
 
-        return view('supervisor.beranda', compact('ringkasan', 'daftarPo', 'verifikasiList', 'status', 'search'));
+        return view('dashboard.supervisor', compact('ringkasan', 'daftarPo', 'verifikasiList', 'status', 'search'));
     }
 
     public function verifikasi(Request $request, $id)
