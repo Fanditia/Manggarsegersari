@@ -5,6 +5,7 @@ use App\Http\Controllers\ProdukController;
 use App\Http\Controllers\MitraController;
 use App\Http\Controllers\KategoriTransaksiController;
 use App\Http\Controllers\PekerjaController;
+use App\Http\Controllers\DashboardController;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
@@ -127,15 +128,22 @@ Route::middleware('auth')->get('/dashboard', function (Request $request) {
 })->name('dashboard');
 
 Route::middleware(['auth', 'role:supervisor'])->get('/supervisor/dashboard', function () {
-    return view()->exists('dashboard.supervisor') ? view('dashboard.supervisor') : 'Dashboard Supervisor';
+    return view()->exists('dashboard.supervisor') ? view('dashboard.supervisor') : redirect()->route('beranda');
 })->name('supervisor.dashboard');
 
 Route::middleware(['auth', 'role:pengoven'])->get('/pengoven/home', fn () => view('dashboard.pengoven'))->name('pengoven.home');
 
 // Route M2
 Route::middleware(['auth', 'role:supervisor'])->group(function () {
-Route::resource('produk', ProdukController::class);
-Route::resource('mitra', MitraController::class);
-Route::resource('kategori-transaksi', KategoriTransaksiController::class);
-Route::resource('pekerja', PekerjaController::class);
+    Route::resource('produk', ProdukController::class);
+    Route::resource('mitra', MitraController::class);
+    Route::resource('kategori-transaksi', KategoriTransaksiController::class);
+    Route::resource('pekerja', PekerjaController::class);
+});
+
+// Route M6 (Beranda Supervisor)
+Route::middleware(['auth', 'role:supervisor'])->group(function () {
+    Route::get('/beranda', [DashboardController::class, 'index'])->name('beranda');
+    Route::post('/verifikasi/{id}', [DashboardController::class, 'verifikasi'])->name('data.verifikasi');
+    Route::post('/verifikasi/{id}/revisi', [DashboardController::class, 'revisi'])->name('data.revisi');
 });
