@@ -1,9 +1,7 @@
 <?php
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\RegisterController;
-use App\Http\Controllers\ProdukController;
 use App\Http\Controllers\MitraController;
-use App\Http\Controllers\KategoriTransaksiController;
 use App\Http\Controllers\PekerjaController;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -134,8 +132,11 @@ Route::middleware(['auth', 'role:pengoven'])->get('/pengoven/home', fn () => vie
 
 // Route M2
 Route::middleware(['auth', 'role:supervisor'])->group(function () {
-Route::resource('produk', ProdukController::class);
-Route::resource('mitra', MitraController::class);
-Route::resource('kategori-transaksi', KategoriTransaksiController::class);
-Route::resource('pekerja', PekerjaController::class);
+Route::get('/output-pekerja', [OutputPekerjaController::class, 'index'])->name('output-pekerja.index');
+Route::post('/output-pekerja', [OutputPekerjaController::class, 'store'])->name('output-pekerja.store');
+Route::put('/output-pekerja/{output_pekerja}', [OutputPekerjaController::class, 'update'])->name('output-pekerja.update');
+Route::delete('/output-pekerja/{output_pekerja}', [OutputPekerjaController::class, 'destroy'])->name('output-pekerja.destroy');
+Route::resource('mitra', MitraController::class)->except('show');
+Route::resource('pekerja', PekerjaController::class)->except('show');
 });
+
