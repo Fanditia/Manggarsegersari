@@ -141,5 +141,6 @@ Route::middleware(['auth', 'role:supervisor'])->group(function () {
     Route::resource('pekerja', PekerjaController::class);
 
     // Route M3 - Produksi Stok Harian
+    Route::get('produksi-stok/csv', [ProductionStockController::class, 'exportCsv'])->name('produksi-stok.csv');
     Route::resource('produksi-stok', ProductionStockController::class);
 });
