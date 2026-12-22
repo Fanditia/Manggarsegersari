@@ -78,4 +78,38 @@ class ProductionStockController extends Controller
         return redirect()->route('produksi-stok.index')
             ->with('success', 'Data produksi berhasil dihapus dari daftar');
     }
+
+    public function exportCsv()
+    {
+        $productions = ProductionStock::orderBy('tanggal', 'desc')->get();
+        $filename = 'laporan-produksi-' . date('Y-m-d') . '.csv';
+        $headers = [
+            'Content-Type' => 'text/csv; charset=UTF-8',
+            'Content-Disposition' => 'attachment; filename="' . $filename . '"',
+        ];
+
+        $callback = function () use ($productions) {
+            $file = fopen('php://output', 'w');
+            fwrite($file, "\xEF\xBB\xBF"); // BOM biar Excel nggak error UTF-8
+            fputcsv($file, [
+                'Tanggal', 'Varian', 'Bahan Baku Masuk (Ton)', 'Bahan Diproses (Ton)',
+                'Sisa Bahan Baku (Ton)', 'Hasil Gula Semut (Ton)', 'Susut (Ton)', 'Keterangan',
+            ]);
+            foreach ($productions as $p) {
+                fputcsv($file, [
+                    $p->tanggal->format('d/m/Y'),
+                    $p->varian,
+                    $p->bahan_baku_masuk_ton,
+                    $p->bahan_diproses_ton,
+                    $p->sisa_bahan_baku_ton,
+                    $p->hasil_gula_ton,
+                    $p->susut_ton,
+                    $p->keterangan ?? '-',
+                ]);
+            }
+            fclose($file);
+        };
+
+        return response()->streamDownload($callback, $filename, $headers);
+    }
 }
