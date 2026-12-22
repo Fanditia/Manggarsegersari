@@ -1,5 +1,4 @@
 @php
-    // Auto-detect file logo di public/images/ (aman buat nama file apa pun)
     $logoFiles = glob(public_path('images/Logo*')) ?: glob(public_path('images/*logo*'));
     $logoUrl = !empty($logoFiles) ? asset('images/' . rawurlencode(basename($logoFiles[0]))) : null;
 @endphp
@@ -23,7 +22,6 @@
 
 <div class="flex min-h-screen">
     <aside class="w-64 bg-[#0F5132] text-white flex flex-col fixed h-full">
-        <!-- LOGO (dibikin bulat sempurna + center) -->
         <div class="p-5 border-b border-[#0a3d26]">
             <div class="flex items-center gap-3">
                 <div class="w-11 h-11 rounded-full overflow-hidden bg-white/10 border border-white/40 flex items-center justify-center shrink-0">
@@ -67,7 +65,8 @@
                     Status Aktif
                 </span>
             </div>
-            <button onclick="openConfirmModal('Yakin ingin keluar dari sistem?', () => showToast('Anda telah keluar dari sistem.'))" class="w-full py-2.5 bg-gray-200 hover:bg-gray-300 rounded-lg text-sm text-red-500 transition flex items-center justify-center gap-2 font-medium">
+            <!-- Tombol Keluar: buka modal logout -->
+            <button onclick="openLogoutModal()" class="w-full py-2.5 bg-gray-200 hover:bg-gray-300 rounded-lg text-sm text-red-500 transition flex items-center justify-center gap-2 font-medium">
                 <i data-lucide="log-out" class="nav-icon text-red-500"></i>
                 <span>Keluar</span>
             </button>
@@ -112,7 +111,7 @@
     </div>
 </div>
 
-<!-- Modal Konfirmasi Hapus -->
+<!-- Modal Konfirmasi Hapus Produksi -->
 <div id="confirmModal" class="hidden fixed inset-0 bg-black bg-opacity-50 backdrop-blur-sm flex items-center justify-center z-50 p-4">
     <div class="bg-white rounded-xl shadow-xl w-full max-w-md">
         <div class="p-6">
@@ -134,10 +133,35 @@
     </div>
 </div>
 
+<!-- Modal Konfirmasi Logout (SESUAI FIGMA) -->
+<div id="logoutModal" class="hidden fixed inset-0 bg-black bg-opacity-50 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-xl shadow-xl w-full max-w-md">
+        <div class="p-6">
+            <div class="flex items-start gap-4 mb-4">
+                <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center flex-shrink-0">
+                    <i data-lucide="log-out" class="w-6 h-6 text-red-500"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-gray-800 text-lg">Ingin keluar dari akun?</h3>
+                    <p class="text-sm text-gray-500 mt-1">Sesi Anda akan diakhiri dan Anda perlu masuk kembali untuk mengakses akun</p>
+                </div>
+            </div>
+            <div class="flex justify-end gap-3 mt-6">
+                <button onclick="closeLogoutModal()" class="px-4 py-2 border border-gray-300 rounded-lg text-sm font-medium hover:bg-gray-50 text-gray-700">Batal</button>
+                <form method="POST" action="{{ route('logout') }}" class="inline">
+                    @csrf
+                    <button type="submit" class="px-4 py-2 bg-red-500 hover:bg-red-600 text-white rounded-lg text-sm font-medium">Ya, Keluar</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
 @stack('scripts')
 <script>
     lucide.createIcons();
 
+    // === Modal Hapus ===
     let confirmCallback = null;
     function openConfirmModal(message, callback) {
         document.getElementById('confirmMessage').textContent = message;
@@ -154,6 +178,16 @@
         closeConfirmModal();
     });
 
+    // === Modal Logout ===
+    function openLogoutModal() {
+        document.getElementById('logoutModal').classList.remove('hidden');
+        lucide.createIcons();
+    }
+    function closeLogoutModal() {
+        document.getElementById('logoutModal').classList.add('hidden');
+    }
+
+    // === Toast ===
     let toastTimeout;
     function showToast(message) {
         document.getElementById('toastMessage').textContent = message;
@@ -164,8 +198,12 @@
     }
     function closeToast() { document.getElementById('toast').classList.add('hidden'); }
 
+    // Tutup modal kalau klik di luar
     document.getElementById('confirmModal').addEventListener('click', function(e) {
         if (e.target === this) closeConfirmModal();
+    });
+    document.getElementById('logoutModal').addEventListener('click', function(e) {
+        if (e.target === this) closeLogoutModal();
     });
 
     @if(session('success'))
