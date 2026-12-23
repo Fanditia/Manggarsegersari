@@ -12,6 +12,22 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
 
     <style>
+    @media (max-width: 991.98px) {
+        .topbar, .content-area { padding-left: 20px; padding-right: 20px; }
+    }
+    @media (max-width: 767.98px) {
+        .sidebar { min-height: auto; }
+        .sidebar-header { padding: 12px 16px; }
+        .sidebar-menu { padding: 8px 12px; }
+        .topbar-actions { width: 100%; justify-content: space-between; }
+        .btn-download { flex: 1; justify-content: center; }
+        .seg { width: 100%; }
+        .seg a { flex: 1; justify-content: center; }
+        .panel form .form-control, .panel form .form-select { width: 100% !important; }
+        .mitra-card { flex-direction: column; align-items: flex-start; }
+        .table-responsive { -webkit-overflow-scrolling: touch; }
+        .table th, .table td { white-space: nowrap; }
+    }
         :root {
             --mss-green: #016D38;
             --mss-green-hover: rgba(255, 255, 255, .12);
@@ -50,7 +66,7 @@
             gap: 10px;
         }
         .sidebar-logo { display: flex; align-items: center; gap: 12px; }
-        .sidebar-logo img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; background: #fff; }
+        .sidebar-logo img { width: 48px; height: 48px; object-fit: contain; background: transparent; border-radius: 0; }
         .sidebar-logo-text h5 { margin: 0; font-size: 17px; font-weight: 800; color: var(--mss-accent); line-height: 1.2; }
         .sidebar-logo-text small { color: var(--mss-sidebar-text); font-size: 12px; }
         .sidebar-toggle {
@@ -204,63 +220,29 @@
 
                 <div id="sidebarMenu" class="collapse d-md-flex flex-column flex-grow-1" style="min-height:0;">
                     <div class="sidebar-menu">
-                        <a href="{{ route('dashboard') }}" class="{{ request()->is('dashboard*') || request()->is('supervisor*') || request()->is('pengoven*') ? 'active' : '' }}">
+                        <a href="{{ route('dashboard') }}"
+                        class="{{ request()->is('dashboard*') || request()->is('supervisor*') ? 'active' : '' }}">
                             <i class="bi bi-house-door-fill"></i> Beranda
                         </a>
 
-                        @if($role === 'supervisor')
-                            {{-- MENU UTAMA: CRUD utama (diisi pemilik masing-masing; tampil otomatis setelah route-nya ada) --}}
-                            @if(Route::has('production-stocks.index'))
-                                <a href="{{ route('production-stocks.index') }}" class="{{ request()->is('production-stocks*') ? 'active' : '' }}">
-                                    <i class="bi bi-box-seam"></i> Manajemen Stok
-                                </a>
-                            @endif
-
-                            @if(Route::has('purchase-orders.index'))
-                                <a href="{{ route('purchase-orders.index') }}" class="{{ request()->is('purchase-orders*') ? 'active' : '' }}">
-                                    <i class="bi bi-bar-chart"></i> Pesanan &amp; PO Buyer
-                                </a>
-                            @endif
-
-                            {{-- Administrasi & Mitra = Rekap Gaji & Output Pekerja (CRUD Fandi) --}}
-                            @if(Route::has('output-pekerja.index'))
-                                <a href="{{ route('output-pekerja.index') }}" class="{{ request()->is('output-pekerja*') ? 'active' : '' }}">
-                                    <i class="bi bi-people"></i> Administrasi &amp; Mitra
-                                </a>
-                            @endif
-
-                            @if(Route::has('transaksi-keuangan.index'))
-                                <a href="{{ route('transaksi-keuangan.index') }}" class="{{ request()->is('transaksi-keuangan*') ? 'active' : '' }}">
-                                    <i class="bi bi-cash-stack"></i> Catatan Transaksi
-                                </a>
-                            @endif
-                        @endif
-
-                        @if(in_array($role, ['supervisor', 'pengoven'], true) && Route::has('hasil-oven.index'))
-                            <a href="{{ route('hasil-oven.index') }}" class="{{ request()->is('hasil-oven*') ? 'active' : '' }}">
-                                <i class="bi bi-fire"></i> Rekap Pengovenan
+                        @if(Route::has('production-stocks.index'))
+                            <a href="{{ route('production-stocks.index') }}"
+                            class="{{ request()->is('production-stocks*') ? 'active' : '' }}">
+                                <i class="bi bi-box-seam-fill"></i> Manajemen Stok
                             </a>
                         @endif
 
-                        @if($role === 'supervisor')
-                            <div class="sidebar-divider"></div>
-                            <div class="sidebar-group-label">Master Data</div>
-
-                            <a href="{{ route('produk.index') }}" class="{{ request()->is('produk*') ? 'active' : '' }}">
-                                <i class="bi bi-tags"></i> Varian Produk
+                        @if(Route::has('purchase-orders.index'))
+                            <a href="{{ route('purchase-orders.index') }}"
+                            class="{{ request()->is('purchase-orders*') ? 'active' : '' }}">
+                                <i class="bi bi-truck"></i> Pesanan &amp; PO Buyer
                             </a>
-                            <a href="{{ route('pekerja.index') }}" class="{{ request()->is('pekerja*') ? 'active' : '' }}">
-                                <i class="bi bi-person-badge"></i> Data Pekerja
-                            </a>
-                            <a href="{{ route('mitra.index') }}" class="{{ request()->is('mitra*') ? 'active' : '' }}">
-                                <i class="bi bi-people-fill"></i> Mitra
-                            </a>
-                            @if(Route::has('kategori_transaksi.index') || Route::has('kategori-transaksi.index'))
-                                <a href="{{ url('kategori-transaksi') }}" class="{{ request()->is('kategori-transaksi*') ? 'active' : '' }}">
-                                    <i class="bi bi-folder"></i> Kategori Transaksi
-                                </a>
-                            @endif
                         @endif
+
+                        <a href="{{ route('output-pekerja.index') }}"
+                        class="{{ request()->is('output-pekerja*') || request()->is('pekerja*') || request()->is('mitra*') ? 'active' : '' }}">
+                            <i class="bi bi-people-fill"></i> Administrasi &amp; Mitra
+                        </a>
                     </div>
 
                     <div class="sidebar-footer">
