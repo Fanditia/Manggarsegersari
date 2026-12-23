@@ -18,8 +18,8 @@
                 <label class="form-label">Divisi <span class="text-danger">*</span></label>
                 <select name="divisi" class="form-select @error('divisi') is-invalid @enderror" required>
                     <option value="">-- Pilih Divisi --</option>
-                    <option value="Dapur" {{ old('divisi', $pekerja->divisi) == 'Dapur' ? 'selected' : '' }}>Dapur</option>
-                    <option value="Oven" {{ old('divisi', $pekerja->divisi) == 'Oven' ? 'selected' : '' }}>Oven</option>
+                    <option value="Dapur" {{ old('divisi', $pekerja->divisi) == 'Dapur' ? 'selected' : '' }}>Dapur Pemasak</option>
+                    <option value="Oven" {{ old('divisi', $pekerja->divisi) == 'Oven' ? 'selected' : '' }}>Operator Oven</option>
                     <option value="Mixing" {{ old('divisi', $pekerja->divisi) == 'Mixing' ? 'selected' : '' }}>Mixing</option>
                     <option value="Packing" {{ old('divisi', $pekerja->divisi) == 'Packing' ? 'selected' : '' }}>Packing</option>
                     <option value="Muat" {{ old('divisi', $pekerja->divisi) == 'Muat' ? 'selected' : '' }}>Muat</option>
