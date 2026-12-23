@@ -1,63 +1,100 @@
-@extends('layouts.app')
-
+@extends('layouts.admin')
 @section('title', 'Detail Produksi')
 @section('page-title', 'Detail Produksi')
 
 @section('content')
-<div class="mb-4">
-    <a href="{{ route('produksi-stok.index') }}" class="text-blue-600 hover:underline text-sm flex items-center gap-1">
-        <i data-lucide="arrow-left" class="w-4 h-4"></i>
-        Kembali
+<div class="mb-3">
+    <a href="{{ route('produksi-stok.index') }}" class="btn btn-outline-secondary btn-sm">
+        <i class="bi bi-arrow-left"></i> Kembali
     </a>
 </div>
 
-<div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-    <h2 class="text-xl font-bold mb-6">Detail Produksi – {{ $produksi->tanggal->format('d/m/Y') }}</h2>
-
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-        <div class="bg-white border border-gray-300 p-4 rounded-lg"><p class="text-xs text-gray-600 mb-1">Tanggal</p><p class="font-bold text-lg text-gray-800">{{ $produksi->tanggal->format('d/m/Y') }}</p></div>
-        <div class="bg-white border border-gray-300 p-4 rounded-lg"><p class="text-xs text-gray-600 mb-1">Varian</p><p class="font-bold text-lg text-gray-800">{{ $produksi->varian }}</p></div>
-        <div class="bg-white border border-gray-300 p-4 rounded-lg"><p class="text-xs text-gray-600 mb-1">Bahan Baku Masuk</p><p class="font-bold text-lg text-gray-800">{{ number_format($produksi->bahan_baku_masuk_ton, 0) }} Ton</p></div>
-        <div class="bg-white border border-gray-300 p-4 rounded-lg"><p class="text-xs text-gray-600 mb-1">Bahan Diproses</p><p class="font-bold text-lg text-gray-800">{{ number_format($produksi->bahan_diproses_ton, 0) }} Ton</p></div>
-        <div class="bg-white border border-gray-300 p-4 rounded-lg"><p class="text-xs text-gray-600 mb-1">Sisa Bahan Baku</p><p class="font-bold text-lg text-gray-800">{{ number_format($produksi->sisa_bahan_baku_ton, 0) }} Ton</p></div>
-        <div class="bg-white border border-gray-300 p-4 rounded-lg"><p class="text-xs text-gray-600 mb-1">Hasil Gula</p><p class="font-bold text-lg text-gray-800">{{ number_format($produksi->hasil_gula_ton, 0) }} Ton</p></div>
-        <div class="bg-white border border-gray-300 p-4 rounded-lg"><p class="text-xs text-gray-600 mb-1">Penyusutan / Susut</p><p class="font-bold text-lg text-gray-800">{{ number_format($produksi->susut_ton, 0) }} Ton</p></div>
-        <div class="bg-white border border-gray-300 p-4 rounded-lg"><p class="text-xs text-gray-600 mb-1">Keterangan</p><p class="font-bold text-lg text-gray-800">{{ $produksi->keterangan ?? '-' }}</p></div>
+<div class="panel">
+    <h5 class="fw-bold mb-4">Detail Produksi – {{ $produksi->tanggal->format('d/m/Y') }}</h5>
+    <div class="row g-3 mb-4">
+        <div class="col-md-3">
+            <div class="stat-card">
+                <div class="stat-label">Tanggal</div>
+                <div class="stat-value">{{ $produksi->tanggal->format('d/m/Y') }}</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card">
+                <div class="stat-label">Varian</div>
+                <div class="stat-value">{{ $produksi->varian }}</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card">
+                <div class="stat-label">Bahan Baku Masuk</div>
+                <div class="stat-value">{{ number_format($produksi->bahan_baku_masuk_ton, 0) }} <span class="stat-unit">Ton</span></div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card">
+                <div class="stat-label">Bahan Diproses</div>
+                <div class="stat-value">{{ number_format($produksi->bahan_diproses_ton, 0) }} <span class="stat-unit">Ton</span></div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card">
+                <div class="stat-label">Sisa Bahan Baku</div>
+                <div class="stat-value">{{ number_format($produksi->sisa_bahan_baku_ton, 0) }} <span class="stat-unit">Ton</span></div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card">
+                <div class="stat-label">Hasil Gula</div>
+                <div class="stat-value">{{ number_format($produksi->hasil_gula_ton, 0) }} <span class="stat-unit">Ton</span></div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card">
+                <div class="stat-label">Susut</div>
+                <div class="stat-value">{{ number_format($produksi->susut_ton, 0) }} <span class="stat-unit">Ton</span></div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card">
+                <div class="stat-label">Keterangan</div>
+                <div class="stat-value">{{ $produksi->keterangan ?? '-' }}</div>
+            </div>
+        </div>
     </div>
 
-    <h3 class="font-bold text-xl mb-4">Riwayat Mutasi Stok</h3>
-    <div class="overflow-x-auto">
-        <table class="w-full border-collapse">
+    <h5 class="fw-bold mb-3">Riwayat Mutasi Stok</h5>
+    <div class="table-responsive">
+        <table class="table align-middle">
             <thead>
-                <tr class="bg-gray-50 border-b border-gray-200">
-                    <th class="px-4 py-3 text-left text-sm font-medium text-gray-700">Tanggal</th>
-                    <th class="px-4 py-3 text-left text-sm font-medium text-gray-700">Status</th>
-                    <th class="px-4 py-3 text-left text-sm font-medium text-gray-700">Jenis</th>
-                    <th class="px-4 py-3 text-right text-sm font-medium text-gray-700">Jumlah (Ton)</th>
-                    <th class="px-4 py-3 text-left text-sm font-medium text-gray-700">Keterangan</th>
+                <tr>
+                    <th>TANGGAL</th>
+                    <th>STATUS</th>
+                    <th>JENIS</th>
+                    <th class="text-end">JUMLAH</th>
+                    <th>KETERANGAN</th>
                 </tr>
             </thead>
             <tbody>
                 @forelse($mutasi as $m)
-                <tr class="border-b border-gray-200">
-                    <td class="px-4 py-3 text-sm text-gray-700">{{ $m->tanggal->format('d/m/Y') }}</td>
-                    <td class="px-4 py-3 text-sm">
+                <tr>
+                    <td>{{ $m->tanggal->format('d/m/Y') }}</td>
+                    <td>
                         @if($m->tipe == 'masuk')
-                            <span class="inline-block px-3 py-1 rounded-lg text-xs font-medium bg-green-100 text-green-700">Masuk</span>
+                            <span class="status-pill status-terverifikasi">Masuk</span>
                         @elseif($m->tipe == 'keluar')
-                            <span class="inline-block px-3 py-1 rounded-lg text-xs font-medium bg-blue-100 text-blue-700">Keluar</span>
+                            <span class="status-pill" style="background:#DBEAFE;color:#1E3A8A;">Keluar</span>
                         @elseif($m->tipe == 'susut')
-                            <span class="inline-block px-3 py-1 rounded-lg text-xs font-medium bg-red-100 text-red-700">Susut</span>
+                            <span class="status-pill status-gagal">Susut</span>
                         @elseif($m->tipe == 'produksi')
-                            <span class="inline-block px-3 py-1 rounded-lg text-xs font-medium bg-yellow-100 text-yellow-700">Produksi</span>
+                            <span class="status-pill status-menunggu">Produksi</span>
                         @endif
                     </td>
-                    <td class="px-4 py-3 text-sm text-gray-700">{{ $m->jenis_stok }}</td>
-                    <td class="px-4 py-3 text-sm text-gray-700 text-right">{{ number_format($m->jumlah_ton, 0) }} Ton</td>
-                    <td class="px-4 py-3 text-sm text-gray-700">{{ $m->keterangan }}</td>
+                    <td>{{ $m->jenis_stok }}</td>
+                    <td class="text-end">{{ number_format($m->jumlah_ton, 0) }} Ton</td>
+                    <td>{{ $m->keterangan }}</td>
                 </tr>
                 @empty
-                <tr><td colspan="5" class="px-4 py-4 text-center text-gray-400 text-sm">Tidak ada riwayat mutasi.</td></tr>
+                <tr><td colspan="5" class="text-center text-secondary py-4">Tidak ada riwayat mutasi.</td></tr>
                 @endforelse
             </tbody>
         </table>

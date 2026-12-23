@@ -1,178 +1,153 @@
-@extends('layouts.app')
-
+@extends('layouts.admin')
 @section('title', 'Manajemen Stok Harian')
-@section('page-title', 'Manajemen Stok Harian')
+@section('page-title', 'Manajemen Stok')
 
 @section('content')
-<div class="bg-white rounded-lg shadow-sm border border-gray-200">
-    <div class="p-6 border-b border-gray-200">
-        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-            <div>
-                <h2 class="text-xl font-bold text-gray-800">Katalog & Stok Gula Semut</h2>
-                <p class="text-sm text-gray-500 mt-1 max-w-2xl">Kelola varian gula semut, pemantauan tonase real-time, grade mesh ekspor, dan status ketersediaan gudang.</p>
-            </div>
-            <div class="flex gap-3">
-                <!-- Tombol Ekspor CSV: beneran download -->
-                <a href="{{ route('produksi-stok.csv') }}" class="px-4 py-2.5 border border-gray-300 rounded-lg text-sm font-medium hover:bg-gray-50 flex items-center gap-2 bg-white text-gray-700">
-                    <i data-lucide="file-text" class="w-4 h-4"></i>
-                    Ekspor Laporan (CSV)
-                </a>
-                <!-- Tombol Tambah: buka modal -->
-                <button onclick="toggleModal(true)" class="px-4 py-2.5 btn-primary text-white rounded-lg text-sm font-medium shadow-sm flex items-center gap-2">
-                    <i data-lucide="plus" class="w-4 h-4"></i>
-                    Tambah Produk Baru
-                </button>
-            </div>
-        </div>
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+    <div>
+        <h5 class="mb-1 fw-bold">Katalog &amp; Stok Gula Semut</h5>
+        <small class="text-secondary">Kelola varian gula semut, pemantauan tonase real-time, grade mesh ekspor, dan status ketersediaan gudang.</small>
+    </div>
+    <div class="d-flex gap-2">
+        <a href="{{ route('produksi-stok.csv') }}" class="btn btn-outline-secondary fw-semibold">
+            <i class="bi bi-file-earmark-text"></i> Ekspor Laporan (CSV)
+        </a>
+        <button type="button" class="btn-accent" data-bs-toggle="modal" data-bs-target="#modalTambah">
+            <i class="bi bi-plus-lg"></i> Tambah Produk Baru
+        </button>
+    </div>
+</div>
+
+<div class="panel p-0 overflow-hidden">
+    <div class="p-3">
+        <input type="text" id="searchInput" onkeyup="searchTable()" class="form-control" style="max-width:320px" placeholder="Cari Data Produk">
     </div>
 
-    <div class="p-6 pb-4">
-        <div class="relative w-full md:w-1/3">
-            <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
-            <input type="text" id="searchInput" onkeyup="searchTable()" placeholder="Cari Data Produk" class="w-full pl-10 pr-4 py-2.5 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500 bg-gray-50">
-        </div>
-    </div>
-
-    <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse" id="dataTable">
+    <div class="table-responsive">
+        <table class="table align-middle mb-0" id="dataTable">
             <thead>
-                <tr class="bg-gray-50 border-b border-gray-300">
-                    <th class="px-6 py-3 text-sm font-medium text-gray-700 border-r border-gray-200">Tanggal</th>
-                    <th class="px-6 py-3 text-sm font-medium text-gray-700 text-right border-r border-gray-200">Bahan Baku Masuk (Ton)</th>
-                    <th class="px-6 py-3 text-sm font-medium text-gray-700 text-right border-r border-gray-200">Diproses (Ton)</th>
-                    <th class="px-6 py-3 text-sm font-medium text-gray-700 text-right border-r border-gray-200">Sisa Bahan Baku (Ton)</th>
-                    <th class="px-6 py-3 text-sm font-medium text-gray-700 text-right border-r border-gray-200">Hasil Gula Semut (Ton)</th>
-                    <th class="px-6 py-3 text-sm font-medium text-gray-700 text-right border-r border-gray-200">Penyusutan / Susut (Ton)</th>
-                    <th class="px-6 py-3 text-sm font-medium text-gray-700 border-r border-gray-200">Keterangan</th>
-                    <th class="px-6 py-3 text-sm font-medium text-gray-700 text-center">Aksi</th>
+                <tr>
+                    <th>TANGGAL</th>
+                    <th class="text-end">BAHAN BAKU MASUK</th>
+                    <th class="text-end">DIPROSES</th>
+                    <th class="text-end">SISA</th>
+                    <th class="text-end">HASIL GULA</th>
+                    <th class="text-end">SUSUT</th>
+                    <th>KETERANGAN</th>
+                    <th class="text-center">AKSI</th>
                 </tr>
             </thead>
-            <tbody class="bg-white">
+            <tbody>
                 @forelse($productions as $item)
-                <tr class="border-b border-gray-200 hover:bg-gray-50 transition">
-                    <td class="px-6 py-4 text-sm text-gray-700 border-r border-gray-200">{{ $item->tanggal->format('d/m/Y') }}</td>
-                    <td class="px-6 py-4 text-sm text-gray-700 text-right border-r border-gray-200">{{ number_format($item->bahan_baku_masuk_ton, 0) }} Ton</td>
-                    <td class="px-6 py-4 text-sm text-gray-700 text-right border-r border-gray-200">{{ number_format($item->bahan_diproses_ton, 0) }} Ton</td>
-                    <td class="px-6 py-4 text-sm text-gray-700 text-right border-r border-gray-200">{{ number_format($item->sisa_bahan_baku_ton, 0) }} Ton</td>
-                    <td class="px-6 py-4 text-sm text-gray-700 text-right border-r border-gray-200">{{ number_format($item->hasil_gula_ton, 0) }} Ton</td>
-                    <td class="px-6 py-4 text-sm text-gray-700 text-right border-r border-gray-200">{{ number_format($item->susut_ton, 0) }} Ton</td>
-                    <td class="px-6 py-4 text-sm text-gray-700 border-r border-gray-200">{{ $item->keterangan ?? '-' }}</td>
-                    <td class="px-6 py-4 text-center">
-                        <div class="flex items-center justify-center gap-2">
-                            <a href="{{ route('produksi-stok.show', $item->id) }}" class="inline-flex items-center gap-1 px-3 py-1.5 border border-gray-300 rounded-lg text-xs font-medium hover:bg-gray-50 text-gray-700 bg-white">
-                                <i data-lucide="eye" class="w-3.5 h-3.5"></i>
-                                Detail
+                <tr>
+                    <td>{{ $item->tanggal->format('d/m/Y') }}</td>
+                    <td class="text-end">{{ number_format($item->bahan_baku_masuk_ton, 0) }} Ton</td>
+                    <td class="text-end">{{ number_format($item->bahan_diproses_ton, 0) }} Ton</td>
+                    <td class="text-end">{{ number_format($item->sisa_bahan_baku_ton, 0) }} Ton</td>
+                    <td class="text-end">{{ number_format($item->hasil_gula_ton, 0) }} Ton</td>
+                    <td class="text-end">{{ number_format($item->susut_ton, 0) }} Ton</td>
+                    <td>{{ $item->keterangan ?? '-' }}</td>
+                    <td class="text-center">
+                        <div class="d-inline-flex gap-1">
+                            <a href="{{ route('produksi-stok.show', $item->id) }}" 
+                            class="btn-detail d-inline-flex align-items-center gap-1 px-2 py-1 border rounded" 
+                            style="border-color: #D1D5DB !important; color: #374151; font-size: 12px; text-decoration: none;">
+                                <i class="bi bi-eye" style="font-size: 13px;"></i>
+                                <span>Detail</span>
                             </a>
-                            <a href="{{ route('produksi-stok.edit', $item->id) }}" class="inline-flex items-center justify-center p-1.5 border border-gray-300 rounded-lg text-gray-700 bg-white hover:bg-gray-50">
-                                <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                            <a href="{{ route('produksi-stok.edit', $item->id) }}" 
+                            class="d-inline-flex align-items-center justify-content-center p-1 border rounded" 
+                            style="border-color: #D1D5DB !important; color: #374151; background: #fff;">
+                                <i class="bi bi-pencil" style="font-size: 13px;"></i>
                             </a>
-                            <button onclick="openConfirmModal('Apakah Anda yakin ingin menghapus data produksi ini?', () => deleteItem({{ $item->id }}))" class="inline-flex items-center justify-center p-1.5 bg-red-100 hover:bg-red-200 text-red-500 rounded-lg">
-                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                            </button>
+                            <form action="{{ route('produksi-stok.destroy', $item->id) }}" method="POST" class="d-inline"
+                                onsubmit="return confirm('Yakin hapus data produksi {{ $item->tanggal->format('d/m/Y') }}?')">
+                                @csrf @method('DELETE')
+                                <button type="submit" class="d-inline-flex align-items-center justify-content-center p-1 border rounded" 
+                                        style="border-color: #FECACA !important; color: #DC2626; background: #FEE2E2;">
+                                    <i class="bi bi-trash" style="font-size: 13px;"></i>
+                                </button>
+                            </form>
                         </div>
                     </td>
                 </tr>
                 @empty
-                <tr>
-                    <td colspan="8" class="px-6 py-12 text-center text-gray-400 text-sm">Belum ada data produksi. Klik "Tambah Produk Baru" untuk memulai.</td>
-                </tr>
+                <tr><td colspan="8" class="text-center text-secondary py-4">Belum ada data produksi. Klik "Tambah Produk Baru".</td></tr>
                 @endforelse
             </tbody>
         </table>
     </div>
 
-    <div class="px-6 py-4 border-t border-gray-200 flex justify-between items-center bg-white">
-        <p class="text-sm text-gray-600">
-            Menampilkan <span class="font-semibold text-gray-800">{{ $productions->firstItem() ?? 0 }}-{{ $productions->lastItem() ?? 0 }}</span> dari <span class="font-semibold text-gray-800">{{ $productions->total() }}</span> data harian
-        </p>
-        @if($productions->hasPages())
-        <nav class="flex gap-1">
-            @if($productions->onFirstPage())
-                <button disabled class="px-3 py-1.5 text-sm border border-gray-300 rounded bg-gray-100 text-gray-400 cursor-not-allowed">Sebelumnya</button>
-            @else
-                <a href="{{ $productions->previousPageUrl() }}" class="px-3 py-1.5 text-sm border border-gray-300 rounded bg-gray-100 text-gray-700 hover:bg-gray-200">Sebelumnya</a>
-            @endif
-            @foreach($productions->getUrlRange(1, $productions->lastPage()) as $page => $url)
-                @if($page == $productions->currentPage())
-                    <button class="px-3 py-1.5 text-sm border border-yellow-500 rounded bg-yellow-500 text-white font-medium">{{ $page }}</button>
-                @else
-                    <a href="{{ $url }}" class="px-3 py-1.5 text-sm border border-gray-300 rounded bg-white text-gray-700 hover:bg-gray-100">{{ $page }}</a>
-                @endif
-            @endforeach
-            @if($productions->hasMorePages())
-                <a href="{{ $productions->nextPageUrl() }}" class="px-3 py-1.5 text-sm border border-gray-300 rounded bg-gray-100 text-gray-700 hover:bg-gray-200">Selanjutnya</a>
-            @else
-                <button disabled class="px-3 py-1.5 text-sm border border-gray-300 rounded bg-gray-100 text-gray-400 cursor-not-allowed">Selanjutnya</button>
-            @endif
-        </nav>
-        @endif
-    </div>
+    <div class="p-3">{{ $productions->links() }}</div>
 </div>
 
-<!-- Modal Tambah Produk -->
-<div id="modalForm" class="hidden fixed inset-0 bg-black bg-opacity-50 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-    <div class="bg-white rounded-xl shadow-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
-        <div class="flex justify-between items-start p-6 border-b border-gray-200">
-            <div>
-                <h3 class="text-lg font-bold text-gray-800">Tambah Produk/ Catat Stok Baru</h3>
-                <p class="text-xs text-gray-500 mt-1">Input pencatatan harian pasokan bahan baku dan output produksi gula semut.</p>
-            </div>
-            <button onclick="toggleModal(false)" class="text-gray-400 hover:text-gray-600">
-                <i data-lucide="x" class="w-5 h-5"></i>
-            </button>
-        </div>
-        <form action="{{ route('produksi-stok.store') }}" method="POST" class="p-6">
+{{-- MODAL TAMBAH (Bootstrap) --}}
+<div class="modal fade" id="modalTambah" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content">
+        <form action="{{ route('produksi-stok.store') }}" method="POST">
             @csrf
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div><label class="block text-xs font-medium text-gray-700 mb-1.5">Tanggal</label><input type="date" name="tanggal" value="{{ date('Y-m-d') }}" required class="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500"></div>
-                <div><label class="block text-xs font-medium text-gray-700 mb-1.5">Varian</label><input type="text" name="varian" value="Gula Nira Kelapa Aren" required class="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500"></div>
-                <div><label class="block text-xs font-medium text-gray-700 mb-1.5">Total Tonase PO</label><div class="relative"><input type="number" name="bahan_baku_masuk_ton" id="masuk" step="0.01" required class="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm pr-12 focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500"><span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-gray-500 font-medium">Ton</span></div></div>
-                <div><label class="block text-xs font-medium text-gray-700 mb-1.5">Bahan diproses</label><div class="relative"><input type="number" name="bahan_diproses_ton" id="diproses" step="0.01" required class="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm pr-12 focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500"><span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-gray-500 font-medium">Ton</span></div></div>
-                <div><label class="block text-xs font-medium text-gray-700 mb-1.5">Hasil Gula semut</label><div class="relative"><input type="number" name="hasil_gula_ton" id="hasil" step="0.01" required class="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm pr-12 focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500"><span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-gray-500 font-medium">Ton</span></div></div>
-                <div><label class="block text-xs font-medium text-gray-700 mb-1.5">Penyusutan Gula</label><div class="relative"><input type="number" id="susut_preview" readonly class="w-full border border-gray-200 rounded-lg px-3 py-2.5 text-sm pr-12 bg-gray-100 text-gray-500" placeholder="0"><span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-gray-500 font-medium">Ton</span></div><p class="text-[10px] text-gray-400 mt-1">* Dihitung otomatis (Diproses - Hasil)</p></div>
-                <div class="md:col-span-2"><label class="block text-xs font-medium text-gray-700 mb-1.5">Keterangan</label><input type="text" name="keterangan" class="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500" placeholder="Masukkan keterangan tambahan (opsional)"></div>
+            <div class="modal-header">
+                <h5 class="modal-title">Tambah Produk / Catat Stok Baru</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
-            <div class="flex justify-end gap-3 mt-6 pt-4 border-t border-gray-200">
-                <button type="button" onclick="toggleModal(false)" class="px-4 py-2.5 border border-gray-300 rounded-lg text-sm font-medium hover:bg-gray-50 text-gray-700">Batal</button>
-                <button type="submit" class="px-4 py-2.5 btn-primary text-white rounded-lg text-sm font-medium shadow-sm flex items-center gap-2"><i data-lucide="check" class="w-4 h-4"></i> Simpan Stok Baru</button>
+            <div class="modal-body">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Tanggal <span class="text-danger">*</span></label>
+                        <input type="date" name="tanggal" value="{{ date('Y-m-d') }}" class="form-control" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Varian <span class="text-danger">*</span></label>
+                        <input type="text" name="varian" value="Gula Nira Kelapa Aren" class="form-control" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Bahan Baku Masuk (Ton) <span class="text-danger">*</span></label>
+                        <input type="number" step="0.01" min="0" name="bahan_baku_masuk_ton" id="masuk" class="form-control" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Bahan Diproses (Ton) <span class="text-danger">*</span></label>
+                        <input type="number" step="0.01" min="0" name="bahan_diproses_ton" id="diproses" class="form-control" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Hasil Gula Semut (Ton) <span class="text-danger">*</span></label>
+                        <input type="number" step="0.01" min="0" name="hasil_gula_ton" id="hasil" class="form-control" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Susut (Ton, otomatis)</label>
+                        <input type="number" id="susut_preview" readonly class="form-control bg-light">
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label">Keterangan</label>
+                        <input type="text" name="keterangan" maxlength="500" class="form-control" placeholder="Opsional">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-light" data-bs-dismiss="modal">Batal</button>
+                <button type="submit" class="btn-accent">Simpan Stok Baru</button>
             </div>
         </form>
-    </div>
+    </div></div>
 </div>
+@endsection
 
 @push('scripts')
 <script>
-    function toggleModal(show) {
-        const modal = document.getElementById('modalForm');
-        modal.classList.toggle('hidden', !show);
-        lucide.createIcons();
-    }
-    const diprosesInput = document.getElementById('diproses');
-    const hasilInput = document.getElementById('hasil');
-    const susutPreview = document.getElementById('susut_preview');
-    function hitungSusut() {
-        const v = (parseFloat(diprosesInput.value) || 0) - (parseFloat(hasilInput.value) || 0);
-        susutPreview.value = v > 0 ? v : 0;
-    }
-    diprosesInput.addEventListener('input', hitungSusut);
-    hasilInput.addEventListener('input', hitungSusut);
+const diprosesInput = document.getElementById('diproses');
+const hasilInput = document.getElementById('hasil');
+const susutPreview = document.getElementById('susut_preview');
+function hitungSusut() {
+    const v = (parseFloat(diprosesInput.value) || 0) - (parseFloat(hasilInput.value) || 0);
+    susutPreview.value = v > 0 ? v : 0;
+}
+diprosesInput.addEventListener('input', hitungSusut);
+hasilInput.addEventListener('input', hitungSusut);
 
-    function searchTable() {
-        const q = document.getElementById('searchInput').value.toLowerCase();
-        document.querySelectorAll('#dataTable tbody tr').forEach(row => {
-            row.style.display = row.textContent.toLowerCase().includes(q) ? '' : 'none';
-        });
-    }
-
-    function deleteItem(id) {
-        if (!confirm('Yakin hapus data produksi ini?')) return;
-        const form = document.createElement('form');
-        form.method = 'POST';
-        form.action = '/produksi-stok/' + id;
-        form.innerHTML = '<input type="hidden" name="_token" value="{{ csrf_token() }}"><input type="hidden" name="_method" value="DELETE">';
-        document.body.appendChild(form);
-        form.submit();
-    }
+function searchTable() {
+    const q = document.getElementById('searchInput').value.toLowerCase();
+    document.querySelectorAll('#dataTable tbody tr').forEach(row => {
+        row.style.display = row.textContent.toLowerCase().includes(q) ? '' : 'none';
+    });
+}
 </script>
 @endpush
-@endsection
