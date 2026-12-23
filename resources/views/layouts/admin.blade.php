@@ -225,9 +225,9 @@
                             <i class="bi bi-house-door-fill"></i> Beranda
                         </a>
 
-                        @if(Route::has('production-stocks.index'))
-                            <a href="{{ route('production-stocks.index') }}"
-                            class="{{ request()->is('production-stocks*') ? 'active' : '' }}">
+                        @if(Route::has('produksi-stok.index'))
+                            <a href="{{ route('produksi-stok.index') }}"
+                            class="{{ request()->is('produksi-stok*') ? 'active' : '' }}">
                                 <i class="bi bi-box-seam-fill"></i> Manajemen Stok
                             </a>
                         @endif
