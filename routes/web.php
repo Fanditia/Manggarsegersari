@@ -1,6 +1,7 @@
 <?php
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\RegisterController;
+use App\Http\Controllers\OutputPekerjaController;
 use App\Http\Controllers\MitraController;
 use App\Http\Controllers\PekerjaController;
 use App\Models\User;
