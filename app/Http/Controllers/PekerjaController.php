@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\UpdatePekerjaRequest;
+use App\Http\Requests\StorePekerjaRequest;
 use App\Models\Pekerja;
 use Illuminate\Http\Request;
 
@@ -22,6 +23,12 @@ class PekerjaController extends Controller
 
     return view('pekerja.index', compact('pekerja'));
     }
+
+    public function store(StorePekerjaRequest $request)
+{
+    Pekerja::create($request->validated());
+    return redirect()->route('pekerja.index')->with('success', 'Pekerja berhasil ditambahkan');
+}
 
     /**
      * Show the form for creating a new resource.

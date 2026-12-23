@@ -4,6 +4,7 @@ use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\OutputPekerjaController;
 use App\Http\Controllers\MitraController;
 use App\Http\Controllers\PekerjaController;
+use App\Http\Controllers\ProductionStockController;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
@@ -134,11 +135,9 @@ Route::middleware(['auth', 'role:pengoven'])->get('/pengoven/home', fn () => vie
 // Route M2
 Route::middleware(['auth', 'role:supervisor'])->group(function () {
 Route::resource('output-pekerja', OutputPekerjaController::class)->except(['show', 'create', 'edit']);
-Route::get('/production-stocks', fn () => 'Halaman belum siap')->name('production-stocks.index');
-Route::get('/purchase-orders', fn () => 'Halaman belum siap')->name('purchase-orders.index');
 Route::resource('mitra', MitraController::class)->except('show');
 Route::resource('pekerja', PekerjaController::class)->except('show');
-Route::get('/laporan', fn () => 'Halaman belum siap')->name('laporan.index');
-Route::get('/transaksi-keuangan', fn () => 'Halaman belum siap')->name('transaksi-keuangan.index');
+// Route M3 - Produksi Stok Harian
+Route::get('produksi-stok/csv', [ProductionStockController::class, 'exportCsv'])->name('produksi-stok.csv');
+Route::resource('produksi-stok', ProductionStockController::class);
 });
-
