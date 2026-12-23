@@ -26,6 +26,7 @@ class UpdatePekerjaRequest extends FormRequest
             'nama' => 'required|string|max:100',
             'divisi' => 'required|in:Dapur,Oven,Mixing,Packing,Muat',
             'tarif_upah' => 'required|numeric|min:0',
+            'aktif' => 'required|boolean',
         ];
     }
 }
