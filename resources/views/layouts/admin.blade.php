@@ -185,6 +185,100 @@
         .status-menunggu { background: #FEF3C7; color: #92400E; }
         .status-terverifikasi { background: #DCFCE7; color: #166534; }
         .status-gagal { background: #FEE2E2; color: #991B1B; }
+
+    
+    /*Toast Notif*/
+    .toast-container {
+        position: fixed;
+        top: 24px;
+        right: 24px;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        max-width: 400px;
+    }
+
+    .toast {
+        background: #fff;
+        border-left: 4px solid #10B981;
+        border-radius: 8px;
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        padding: 16px 20px;
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        animation: slideInRight 0.3s ease-out;
+        transition: all 0.3s ease;
+    }
+
+    .toast.hiding {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+
+    @keyframes slideInRight {
+        from {
+            opacity: 0;
+            transform: translateX(100%);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    .toast-icon {
+        width: 32px;
+        height: 32px;
+        background: #D1FAE5;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+    .toast-icon i {
+        color: #059669;
+        font-size: 16px;
+    }
+
+    .toast-content {
+        flex: 1;
+    }
+
+    .toast-title {
+        font-weight: 700;
+        font-size: 14px;
+        color: #1F2937;
+        margin-bottom: 4px;
+    }
+
+    .toast-message {
+        font-size: 13px;
+        color: #6B7280;
+        line-height: 1.4;
+    }
+
+    .toast-close {
+        background: none;
+        border: none;
+        color: #9CA3AF;
+        cursor: pointer;
+        padding: 4px;
+        border-radius: 4px;
+        transition: color 0.2s;
+        flex-shrink: 0;
+    }
+
+    .toast-close:hover {
+        color: #4B5563;
+    }
+
+    .toast-close i {
+        font-size: 16px;
+    }
     </style>
     @stack('styles')
 </head>
@@ -246,10 +340,6 @@
                     </div>
 
                     <div class="sidebar-footer">
-                        <div class="status-info">
-                            <span class="label">KONEKSI SERVER</span>
-                            <span>Status Aktif</span>
-                        </div>
                         <form action="{{ route('logout') }}" method="POST" style="margin:0;">
                             @csrf
                             <button type="submit" class="btn-logout">
@@ -282,13 +372,8 @@
                     </div>
                 </div>
 
+                <div class="toast-container" id="toastContainer"></div>
                 <div class="content-area">
-                    @if(session('success'))
-                        <div class="alert alert-success alert-dismissible fade show" role="alert">
-                            {{ session('success') }}
-                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-                        </div>
-                    @endif
                     @if($errors->any())
                         <div class="alert alert-danger alert-dismissible fade show" role="alert">
                             <ul class="mb-0">
@@ -308,5 +393,52 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     @stack('scripts')
+<script>
+function showToast(title, message, duration = 4000) {
+    const container = document.getElementById('toastContainer');
+    const toast = document.createElement('div');
+    toast.className = 'toast';
+    toast.innerHTML = `
+        <div class="toast-icon">
+            <i class="bi bi-check-circle-fill"></i>
+        </div>
+        <div class="toast-content">
+            <div class="toast-title">${title}</div>
+            <div class="toast-message">${message}</div>
+        </div>
+        <button class="toast-close" onclick="closeToast(this)">
+            <i class="bi bi-x"></i>
+        </button>
+    `;
+    container.appendChild(toast);
+    
+    if (duration > 0) {
+        setTimeout(() => {
+            closeToast(toast.querySelector('.toast-close'));
+        }, duration);
+    }
+}
+
+function closeToast(button) {
+    const toast = button.closest('.toast');
+    if (toast) {
+        toast.classList.add('hiding');
+        setTimeout(() => {
+            toast.remove();
+        }, 300);
+    }
+}
+@if(session('success'))
+document.addEventListener('DOMContentLoaded', function() {
+    showToast('Berhasil!', '{{ session('success') }}');
+});
+@endif
+
+@if(session('error'))
+document.addEventListener('DOMContentLoaded', function() {
+    showToast('Gagal!', '{{ session('error') }}', 5000);
+});
+@endif
+</script>
 </body>
 </html>
