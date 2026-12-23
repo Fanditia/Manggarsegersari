@@ -112,4 +112,9 @@ class ProductionStockController extends Controller
 
         return response()->streamDownload($callback, $filename, $headers);
     }
+
+    public function apiIndex()
+    {
+        return response()->json(ProductionStock::orderBy('tanggal', 'desc')->get());
+    }
 }
