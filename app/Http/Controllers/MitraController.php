@@ -12,10 +12,17 @@ class MitraController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $mitra = Mitra::latest()->paginate(10);
-        return view('mitra.index', compact('mitra'));
+        $mitra = Mitra::query()
+        ->when($request->q, fn ($q, $k) => $q->where('nama_perusahaan', 'like', "%{$k}%"))
+        ->when($request->kelompok === 'pemasok', fn ($q) => $q->where('jenis', '!=', 'buyer'))
+        ->when($request->kelompok === 'buyer', fn ($q) => $q->where('jenis', 'buyer'))
+        ->orderBy('nama_perusahaan')
+        ->paginate(10)
+        ->withQueryString();
+
+    return view('mitra.index', compact('mitra'));
     }
 
     /**
