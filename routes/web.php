@@ -1,9 +1,8 @@
 <?php
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\RegisterController;
-use App\Http\Controllers\ProdukController;
+use App\Http\Controllers\OutputPekerjaController;
 use App\Http\Controllers\MitraController;
-use App\Http\Controllers\KategoriTransaksiController;
 use App\Http\Controllers\PekerjaController;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -134,8 +133,12 @@ Route::middleware(['auth', 'role:pengoven'])->get('/pengoven/home', fn () => vie
 
 // Route M2
 Route::middleware(['auth', 'role:supervisor'])->group(function () {
-Route::resource('produk', ProdukController::class);
-Route::resource('mitra', MitraController::class);
-Route::resource('kategori-transaksi', KategoriTransaksiController::class);
-Route::resource('pekerja', PekerjaController::class);
+Route::resource('output-pekerja', OutputPekerjaController::class)->except(['show', 'create', 'edit']);
+Route::get('/production-stocks', fn () => 'Halaman belum siap')->name('production-stocks.index');
+Route::get('/purchase-orders', fn () => 'Halaman belum siap')->name('purchase-orders.index');
+Route::resource('mitra', MitraController::class)->except('show');
+Route::resource('pekerja', PekerjaController::class)->except('show');
+Route::get('/laporan', fn () => 'Halaman belum siap')->name('laporan.index');
+Route::get('/transaksi-keuangan', fn () => 'Halaman belum siap')->name('transaksi-keuangan.index');
 });
+

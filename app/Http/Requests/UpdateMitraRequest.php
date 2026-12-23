@@ -26,7 +26,8 @@ class UpdateMitraRequest extends FormRequest
             'nama_perusahaan' => 'required|string|max:100',
             'kontak'   => 'nullable|string|max:50',
             'jenis'       => 'required|in:petani_nira,pengepul,buyer,supplier',
-            'tipe'      => 'nullable|string|max:50',
+            'tipe'      => 'nullable|in:Ekspor,Lokal',
+            'deskripsi' => 'nullable|string|max:255',
             'alamat' => 'nullable|string',
         ];
     }
