@@ -1,11 +1,11 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\ProdukController;
 use App\Http\Controllers\MitraController;
-use App\Http\Controllers\KategoriTransaksiController;
+use App\Http\Controllers\OutputPekerjaController;
+use App\Http\Controllers\PekerjaController;
+use Illuminate\Support\Facades\Route;
 
 // API GET
-Route::get('/produk', [ProdukController::class, 'apiIndex']);
+Route::get('/output-pekerja', [OutputPekerjaController::class, 'apiIndex']);
+Route::get('/pekerja', [PekerjaController::class, 'apiIndex']);
 Route::get('/mitra', [MitraController::class, 'apiIndex']);
-Route::get('/kategori-transaksi', [KategoriTransaksiController::class, 'apiIndex']);

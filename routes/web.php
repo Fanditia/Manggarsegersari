@@ -133,11 +133,12 @@ Route::middleware(['auth', 'role:pengoven'])->get('/pengoven/home', fn () => vie
 
 // Route M2
 Route::middleware(['auth', 'role:supervisor'])->group(function () {
-Route::get('/output-pekerja', [OutputPekerjaController::class, 'index'])->name('output-pekerja.index');
-Route::post('/output-pekerja', [OutputPekerjaController::class, 'store'])->name('output-pekerja.store');
-Route::put('/output-pekerja/{output_pekerja}', [OutputPekerjaController::class, 'update'])->name('output-pekerja.update');
-Route::delete('/output-pekerja/{output_pekerja}', [OutputPekerjaController::class, 'destroy'])->name('output-pekerja.destroy');
+Route::resource('output-pekerja', OutputPekerjaController::class)->except(['show', 'create', 'edit']);
+Route::get('/production-stocks', fn () => 'Halaman belum siap')->name('production-stocks.index');
+Route::get('/purchase-orders', fn () => 'Halaman belum siap')->name('purchase-orders.index');
 Route::resource('mitra', MitraController::class)->except('show');
 Route::resource('pekerja', PekerjaController::class)->except('show');
+Route::get('/laporan', fn () => 'Halaman belum siap')->name('laporan.index');
+Route::get('/transaksi-keuangan', fn () => 'Halaman belum siap')->name('transaksi-keuangan.index');
 });
 
