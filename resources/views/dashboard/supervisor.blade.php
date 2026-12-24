@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 @section('title', 'Beranda Supervisor')
-@section('header_title', 'Beranda')
+@section('page-title', 'Beranda')
 
 @push('styles')
 <style>
@@ -28,6 +28,33 @@
         color: #475569;
         margin: 0;
         max-width: 540px;
+    }
+
+    .stat-meta-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        font-size: 11px;
+        white-space: nowrap;
+    }
+
+    .jadwal-title {
+        font-size: 20px;
+        font-weight: 800;
+        color: #0f172a;
+        margin: 10px 0 26px;
+        line-height: 1.2;
+        white-space: nowrap;
+    }
+
+    .jadwal-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 10px;
+        font-size: 11px;
+        line-height: 1.3;
     }
 
     .btn-catatan-pill {
@@ -152,11 +179,15 @@
     }
 
     .btn-detail-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        white-space: nowrap;
         border: 1px solid #cbd5e1;
         background: #fff;
         color: #0f172a;
         border-radius: 999px;
-        padding: 4px 12px;
+        padding: 5px 12px;
         font-size: 12px;
         font-weight: 600;
     }
@@ -198,6 +229,28 @@
         color: #0f172a;
     }
 
+    .verif-status-approved {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 6px;
+        color: #15803d;
+        font-size: 12px;
+        font-weight: 700;
+        margin-top: 8px;
+    }
+
+    .verif-status-revised {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 6px;
+        color: #b45309;
+        font-size: 12px;
+        font-weight: 700;
+        margin-top: 8px;
+    }
+
     .timbangan-box {
         background: #fffbeb;
         border: 1px solid #fde68a;
@@ -205,13 +258,7 @@
         padding: 12px 14px;
     }
 
-    .toast-floating {
-        position: fixed;
-        top: 84px;
-        right: 28px;
-        z-index: 1080;
-        min-width: 300px;
-    }
+
 </style>
 @endpush
 
@@ -222,20 +269,9 @@ $poTerkirim = (float) ($ringkasan['po_terkirim'] ?? 0);
 $persenPo = $poTarget > 0 ? min(100, round(($poTerkirim / $poTarget) * 100)) : 0;
 $statusAktif = $status ?? 'semua';
 $kataCari = $search ?? '';
+$belumDicek = collect($verifikasiList ?? [])->whereNull('status')->where('verified', false)->count();
+$jumlahPerluCek = $ringkasan['perlu_cek'] ?? $belumDicek;
 @endphp
-
-@if(session('success'))
-        <div class="toast show align-items-center text-bg-success border-0 toast-floating shadow" id="toastSuccess" role="alert">
-            <div class="d-flex">
-                <div class="toast-body d-flex align-items-center gap-2">
-                    <i class="bi bi-check-circle-fill fs-5"></i>
-                    <span>{{ session('success') }}</span>
-                </div>
-                <button type="button" class="btn-close btn-close-white me-2 m-auto" onclick="document.getElementById('toastSuccess')?.remove()"></button>
-            </div>
-        </div>
-    @endif
-
     <div class="welcome-card">
         <div>
             <h2>Selamat Datang</h2>
@@ -257,19 +293,19 @@ $kataCari = $search ?? '';
                 <div class="progress-bar-wrap">
                     <div class="progress-bar-fill" style="width: {{ $persenPo }}%"></div>
                 </div>
-                <div class="d-flex justify-content-between small text-muted">
+                <div class="stat-meta-row text-muted">
                     <span class="text-success fw-semibold">&bull; Terkirim: {{ $ringkasan['po_terkirim'] ?? 0 }} Ton</span>
                     <span>Sisa PO: {{ $ringkasan['po_sisa'] ?? 0 }} Ton</span>
                 </div>
             </div>
         </div>
-        <div class="col-md--6 col-xl-3">
+        <div class="col-md-6 col-xl-3">
             <div class="stat-card">
                 <div class="stat-label">Jadwal Pengiriman Terdekat</div>
-                <div class="fs-5 fw-bold text-dark my-2">{{ $ringkasan['jadwal_terdekat'] ?? '-' }}</div>
-                <div class="d-flex justify-content-between align-items-end small mt-3">
+                <div class="jadwal-title">{{ $ringkasan['jadwal_terdekat'] ?? '-' }}</div>
+                <div class="jadwal-meta">
                     <span class="text-muted">{{ $ringkasan['buyer_terdekat'] ?? '-' }}</span>
-                    <strong class="text-dark">Vol: {{ $ringkasan['vol_terdekat'] ?? '-' }}</strong>
+                    <strong class="text-dark text-end" style="white-space: nowrap;">Vol: {{ $ringkasan['vol_terdekat'] ?? '-' }}</strong>
                 </div>
             </div>
         </div>
@@ -312,7 +348,7 @@ $kataCari = $search ?? '';
             <div class="panel-card">
                 <h5 class="fw-bold mb-3 text-dark">Daftar Pesanan (PO) &amp; Pengiriman</h5>
 
-                <form method="GET" action="{{ route('beranda') }}" class="row g-2 mb-3 align-items-center">
+                <form method="GET" action="{{ route('supervisor.dashboard') }}" class="row g-2 mb-3 align-items-center">
                     <input type="hidden" name="status" value="{{ $statusAktif }}">
                     <div class="col-md-5">
                         <div class="input-group search-pill">
@@ -321,9 +357,9 @@ $kataCari = $search ?? '';
                         </div>
                     </div>
                     <div class="col-md-7 d-flex gap-2 flex-wrap filter-tabs">
-                        <a href="{{ route('beranda', ['status' => 'semua', 'search' => $kataCari]) }}" class="btn btn-sm {{ $statusAktif === 'semua' ? 'active' : '' }}">Semua</a>
-                        <a href="{{ route('beranda', ['status' => 'proses', 'search' => $kataCari]) }}" class="btn btn-sm {{ $statusAktif === 'proses' ? 'active' : '' }}">Dalam Proses</a>
-                        <a href="{{ route('beranda', ['status' => 'menunggu', 'search' => $kataCari]) }}" class="btn btn-sm {{ $statusAktif === 'menunggu' ? 'active' : '' }}">Menunggu Stok</a>
+                        <a href="{{ route('supervisor.dashboard', ['status' => 'semua', 'search' => $kataCari]) }}" class="btn btn-sm {{ $statusAktif === 'semua' ? 'active' : '' }}">Semua</a>
+                        <a href="{{ route('supervisor.dashboard', ['status' => 'proses', 'search' => $kataCari]) }}" class="btn btn-sm {{ $statusAktif === 'proses' ? 'active' : '' }}">Dalam Proses</a>
+                        <a href="{{ route('supervisor.dashboard', ['status' => 'menunggu', 'search' => $kataCari]) }}" class="btn btn-sm {{ $statusAktif === 'menunggu' ? 'active' : '' }}">Menunggu Stok</a>
                     </div>
                 </form>
 
@@ -383,35 +419,45 @@ $kataCari = $search ?? '';
                 <div class="alert-cek">
                     <div class="fw-bold mb-1">
                         <i class="bi bi-exclamation-triangle me-1"></i>
-                        {{ $ringkasan['perlu_cek'] ?? 0 }} Input baru perlu check
+                        {{ max(0, (int) $jumlahPerluCek) }} Input baru perlu check
                     </div>
                     Periksa kesesuaian Timbangan &amp; Oven sebelum masuk stok gudang.
                 </div>
 
-                @forelse($verifikasiList ?? [] as $item)
-                    <div class="verif-card">
-                        <div class="d-flex justify-content-between small fw-semibold text-secondary">
-                            <span>{{ $item['judul'] ?? '-' }}</span>
-                            <span>{{ $item['waktu'] ?? '-' }}</span>
-                        </div>
-                        <div class="fw-bold text-dark fs-6 mt-1">
-                            {{ $item['jumlah'] ?? 0 }} {{ $item['satuan'] ?? '' }} {{ $item['produk'] ?? '' }}
-                        </div>
-                        <div class="small text-muted mb-3">Operator: {{ $item['operator'] ?? '-' }}</div>
-
-                        @if(!empty($item['verified']))
-                            <div class="small text-success fw-semibold">
-                                <i class="bi bi-patch-check-fill me-1"></i> Diverifikasi
-                            </div>
-                        @else
-                            <button type="button" class="btn btn-verif-gold w-100" onclick='bukaModalVerifikasi(@json($item))'>
-                                <i class="bi bi-check2 me-1"></i> Verifikasi Data
-                            </button>
-                        @endif
+            @forelse($verifikasiList ?? [] as $item)
+                @php
+                    $statusVerif = $item['status'] ?? (!empty($item['verified']) ? 'approved' : null);
+                    $supervisorName = $item['verified_by'] ?? (Auth::user()->name ?? 'Supervisor');
+                @endphp
+                <div class="verif-card">
+                    <div class="d-flex justify-content-between small fw-semibold text-secondary">
+                        <span>{{ $item['judul'] ?? '-' }}</span>
+                        <span>{{ $item['waktu'] ?? '-' }}</span>
                     </div>
-                @empty
-                    <div class="text-center text-muted small py-3">Antrean verifikasi kosong.</div>
-                @endforelse
+                    <div class="fw-bold text-dark fs-6 mt-1">
+                        {{ $item['jumlah'] ?? 0 }} {{ $item['satuan'] ?? '' }} {{ $item['produk'] ?? '' }}
+                    </div>
+                    
+                    @if($statusVerif === 'approved')
+                        <div class="small text-muted mb-2">Disetujui {{ $supervisorName }}</div>
+                        <div class="verif-status-approved">
+                            <i class="bi bi-patch-check-fill"></i> Diverifikasi
+                        </div>
+                    @elseif($statusVerif === 'revised')
+                        <div class="small text-muted mb-2">Revisi oleh {{ $supervisorName }}</div>
+                        <div class="verif-status-revised">
+                            <i class="bi bi-exclamation-circle-fill"></i> Dilaporkan Revisi
+                        </div>
+                    @else
+                        <div class="small text-muted mb-3">Operator: {{ $item['operator'] ?? '-' }}</div>
+                        <button type="button" class="btn btn-verif-gold w-100" onclick='bukaModalVerifikasi(@json($item))'>
+                            <i class="bi bi-check2 me-1"></i> Verifikasi Data
+                        </button>
+                    @endif
+                </div>
+            @empty
+                <div class="text-center text-muted small py-3">Antrean verifikasi kosong.</div>
+            @endforelse
             </div>
         </div>
     </div>
@@ -478,6 +524,7 @@ $kataCari = $search ?? '';
 <script>
     const modalEl = document.getElementById('modalVerifikasi');
     const bsModal = modalEl ? new bootstrap.Modal(modalEl) : null;
+    const baseVerifikasiUrl = "{{ url('/verifikasi') }}";
 
     function bukaModalVerifikasi(item) {
         if (!item || !bsModal) return;
@@ -493,15 +540,11 @@ $kataCari = $search ?? '';
         document.getElementById('mSatuan').textContent = satuan ? `${satuan} GULA KERING` : '';
 
         document.getElementById('catatanVerifikasi').value = '';
-        document.getElementById('btnRevisi').formAction = `/verifikasi/${item.id}/revisi`;
-        document.getElementById('btnSetuju').formAction = `/verifikasi/${item.id}`;
+        document.getElementById('btnRevisi').formAction = `${baseVerifikasiUrl}/${item.id}/revisi`;
+        document.getElementById('btnSetuju').formAction = `${baseVerifikasiUrl}/${item.id}`;
 
         bsModal.show();
     }
 
-    setTimeout(() => {
-        const toast = document.getElementById('toastSuccess');
-        if (toast) toast.remove();
-    }, 4000);
 </script>
 @endpush
