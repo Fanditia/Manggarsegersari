@@ -141,9 +141,10 @@ Route::middleware(['auth', 'role:supervisor'])->group(function () {
     Route::resource('pekerja', PekerjaController::class);
 });
 
-// Route M6 (Beranda Supervisor)
+// Route M6 (Dashboard Supervisor)
 Route::middleware(['auth', 'role:supervisor'])->group(function () {
-    Route::get('/beranda', [DashboardController::class, 'index'])->name('beranda');
+    Route::get('//supervisor/dashboard', [DashboardController::class, 'index'])->name('supervisor.dashboard');
+    Route::get('/beranda', fn (Request $request) => redirect()->route('supervisor.dashboard', $request->query()))->name('beranda');
     Route::post('/verifikasi/{id}', [DashboardController::class, 'verifikasi'])->name('data.verifikasi');
     Route::post('/verifikasi/{id}/revisi', [DashboardController::class, 'revisi'])->name('data.revisi');
 });
