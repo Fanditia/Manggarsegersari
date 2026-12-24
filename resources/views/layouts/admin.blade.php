@@ -105,7 +105,7 @@
         .status-terverifikasi { background: #DCFCE7; color: #166534; }
         .status-gagal { background: #FEE2E2; color: #991B1B; }
 
-        /* ===== M4: Kartu Statistik (sesuai Figma) ===== */
+        /* ===== M4: Kartu Statistik ===== */
         .stat-card { background: #fff; border-radius: 12px; padding: 24px 28px; height: 100%; border: 1px solid #E5E7EB; }
         .stat-card .stat-label { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #6B7280; font-weight: 600; margin-bottom: 8px; }
         .stat-card .stat-value { font-size: 36px; font-weight: 800; color: #111827; line-height: 1.1; margin-bottom: 4px; }
@@ -279,7 +279,7 @@
                 </div>
             </div>
             <div class="mss-actions">
-                <button class="btn-mss btn-mss-primary" id="btnEditDitolak">Edit Data & Kirim Ulang</button>
+                <button class="btn-mss btn-mss-primary" id="btnEditDitolak">Edit Data &amp; Kirim Ulang</button>
                 <button class="btn-mss" onclick="mssCloseModal('modalDitolak'); window.location.href='{{ route('pengoven.home') }}'">Kembali ke Beranda</button>
             </div>
         </div>
@@ -360,19 +360,21 @@
         mssOpenModal('modalHapus');
     }
     function mssOpenLogout() { mssOpenModal('modalLogout'); }
-   function mssOpenEditDitolak(id) {
-    const btn = document.getElementById('btnEditDitolak');
-    btn.dataset.ovenId = id;
-    mssOpenModal('modalDitolak');
-}
-document.getElementById('btnEditDitolak').addEventListener('click', function() {
-    const id = this.dataset.ovenId;
-    if (id) {
-        mssCloseModal('modalDitolak');
-        window.location.href = '/oven-results/' + id + '/edit';
+    function mssOpenEditDitolak(id) {
+        const btn = document.getElementById('btnEditDitolak');
+        btn.dataset.ovenId = id;
+        mssOpenModal('modalDitolak');
     }
-});
     function mssOpenTerverifikasi() { mssOpenModal('modalTerverifikasi'); }
+    function mssOpenMenunggu() { mssOpenModal('modalMenunggu'); }
+
+    document.getElementById('btnEditDitolak').addEventListener('click', function() {
+        const id = this.dataset.ovenId;
+        if (id) {
+            mssCloseModal('modalDitolak');
+            window.location.href = '/oven-results/' + id + '/edit';
+        }
+    });
 
     function mssShowToast(msg) {
         document.getElementById('mssToastMsg').textContent = msg;
