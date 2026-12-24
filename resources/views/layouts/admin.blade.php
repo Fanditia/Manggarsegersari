@@ -96,10 +96,6 @@
         .alert-danger { background-color: #FEE2E2; border-color: #EF4444; color: #991B1B; }
 
         .welcome-banner { background: var(--mss-soft); border: 1px solid #D6DCE7; border-radius: 16px; padding: 24px 28px; }
-        .stat-card { background: #fff; border-radius: 12px; padding: 16px 18px; height: 100%; }
-        .stat-card .stat-label { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: #475569; }
-        .stat-card .stat-value { font-size: 30px; font-weight: 800; color: #0F172A; line-height: 1.2; }
-        .stat-card .stat-unit { font-size: 15px; font-weight: 500; color: var(--mss-muted); }
         .panel { background: #fff; border-radius: 12px; padding: 20px; }
         .alert-soft { background: #FFC2A3; color: #7C2D12; border-radius: 8px; padding: 12px 14px; font-size: 13px; }
         .btn-accent { background: var(--mss-accent); color: #1F2937; border: 0; border-radius: 8px; font-weight: 600; padding: 10px 16px; min-height: 44px; }
@@ -108,6 +104,13 @@
         .status-menunggu { background: #FEF3C7; color: #92400E; }
         .status-terverifikasi { background: #DCFCE7; color: #166534; }
         .status-gagal { background: #FEE2E2; color: #991B1B; }
+
+        /* ===== M4: Kartu Statistik (sesuai Figma) ===== */
+        .stat-card { background: #fff; border-radius: 12px; padding: 24px 28px; height: 100%; border: 1px solid #E5E7EB; }
+        .stat-card .stat-label { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #6B7280; font-weight: 600; margin-bottom: 8px; }
+        .stat-card .stat-value { font-size: 36px; font-weight: 800; color: #111827; line-height: 1.1; margin-bottom: 4px; }
+        .stat-card .stat-unit { font-size: 16px; font-weight: 500; color: #6B7280; }
+        .stat-card small { font-size: 13px; color: #9CA3AF; }
 
         /* ===== M4: Modal Custom ===== */
         .mss-modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,.5); backdrop-filter: blur(4px); z-index: 1070; display: none; align-items: center; justify-content: center; padding: 16px; }
@@ -350,7 +353,6 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script>
-    // M4: Modal Functions
     function mssOpenModal(id) { document.getElementById(id).classList.add('show'); }
     function mssCloseModal(id) { document.getElementById(id).classList.remove('show'); }
     function mssOpenHapus(id) {
@@ -367,7 +369,6 @@
     }
     function mssOpenTerverifikasi() { mssOpenModal('modalTerverifikasi'); }
 
-    // M4: Toast Functions
     function mssShowToast(msg) {
         document.getElementById('mssToastMsg').textContent = msg;
         document.getElementById('mssToast').classList.add('show');
@@ -375,19 +376,15 @@
     }
     function mssCloseToast() { document.getElementById('mssToast').classList.remove('show'); }
 
-    // Tutup modal kalau klik di luar
     document.querySelectorAll('.mss-modal-backdrop').forEach(el => {
         el.addEventListener('click', function(e) {
             if (e.target === this) this.classList.remove('show');
         });
     });
 
-    // Auto-show toast kalau ada session success
     @if(session('success') && !session('show_modal_menunggu'))
         mssShowToast("{{ session('success') }}");
     @endif
-
-    // Auto-open modal menunggu setelah submit form tambah/update
     @if(session('show_modal_menunggu'))
         setTimeout(() => mssOpenModal('modalMenunggu'), 100);
     @endif
