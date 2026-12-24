@@ -6,11 +6,11 @@
 <!-- Search & Filter Bulan -->
 <div class="panel mb-4">
     <form method="GET" action="{{ route('oven.riwayat') }}" class="row g-3 align-items-end">
-        <div class="col-md-6">
+        <div class="col-md-8">
             <label class="form-label small fw-semibold">Pencarian</label>
             <div class="input-group">
                 <span class="input-group-text"><i class="bi bi-search"></i></span>
-                <input type="text" name="search" value="{{ request('search') }}" class="form-control" placeholder="Cari varian, operator, atau keterangan">
+                <input type="text" id="searchInput" name="search" value="{{ request('search') }}" class="form-control" placeholder="Cari varian, operator, atau keterangan">
             </div>
         </div>
         <div class="col-md-4">
@@ -19,14 +19,11 @@
                 <a href="{{ route('oven.riwayat', ['bulan' => $filterBulan == 1 ? 12 : $filterBulan - 1, 'tahun' => $filterBulan == 1 ? $filterTahun - 1 : $filterTahun, 'search' => request('search')]) }}" class="btn btn-outline-secondary">
                     <i class="bi bi-chevron-left"></i>
                 </a>
-                <input type="month" name="bulan_tahun" value="{{ $filterTahun }}-{{ str_pad($filterBulan, 2, '0', STR_PAD_LEFT) }}" class="form-control" onchange="this.form.submit()">
+                <input type="month" value="{{ $filterTahun }}-{{ str_pad($filterBulan, 2, '0', STR_PAD_LEFT) }}" class="form-control" onchange="applyBulan(this.value)">
                 <a href="{{ route('oven.riwayat', ['bulan' => $filterBulan == 12 ? 1 : $filterBulan + 1, 'tahun' => $filterBulan == 12 ? $filterTahun + 1 : $filterTahun, 'search' => request('search')]) }}" class="btn btn-outline-secondary">
                     <i class="bi bi-chevron-right"></i>
                 </a>
             </div>
-        </div>
-        <div class="col-md-2">
-            <button type="submit" class="btn btn-accent w-100">Cari</button>
         </div>
     </form>
 </div>
@@ -155,6 +152,16 @@ function showDetail(tanggal, waktu, varian, hasil, operator, keterangan, status)
     };
     document.getElementById('detailStatus').innerHTML = map[status] || '';
     new bootstrap.Modal(document.getElementById('modalDetail')).show();
+}
+
+// Ganti bulan via input month -> redirect pakai param bulan & tahun yang benar
+function applyBulan(val) {
+    if (!val) return;
+    const [y, m] = val.split('-');
+    const params = new URLSearchParams({ bulan: parseInt(m), tahun: parseInt(y) });
+    const s = document.getElementById('searchInput').value;
+    if (s) params.set('search', s);
+    window.location.href = '{{ route("oven.riwayat") }}?' + params.toString();
 }
 </script>
 @endpush
