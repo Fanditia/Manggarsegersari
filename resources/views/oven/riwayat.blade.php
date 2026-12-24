@@ -67,7 +67,7 @@
                         @endif
                     </td>
                     <td class="text-center">
-                        <button class="btn btn-sm btn-outline-primary"
+                        <button class="btn-detail-outline"
                             onclick="showDetail('{{ $oven->tanggal->format('d/m/Y') }}', '{{ \Carbon\Carbon::parse($oven->waktu)->format('H.i') }}', '{{ addslashes($oven->varian) }}', '{{ $oven->hasil_oven_ton }}', '{{ addslashes($oven->operator) }}', '{{ addslashes($oven->keterangan ?? '') }}', '{{ $oven->status }}')">
                             <i class="bi bi-eye"></i> Detail
                         </button>
