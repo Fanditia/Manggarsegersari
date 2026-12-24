@@ -360,13 +360,18 @@
         mssOpenModal('modalHapus');
     }
     function mssOpenLogout() { mssOpenModal('modalLogout'); }
-    function mssOpenEditDitolak(id) {
-        document.getElementById('btnEditDitolak').onclick = function() {
-            mssCloseModal('modalDitolak');
-            window.location.href = '/oven-results/' + id + '/edit';
-        };
-        mssOpenModal('modalDitolak');
+   function mssOpenEditDitolak(id) {
+    const btn = document.getElementById('btnEditDitolak');
+    btn.dataset.ovenId = id;
+    mssOpenModal('modalDitolak');
+}
+document.getElementById('btnEditDitolak').addEventListener('click', function() {
+    const id = this.dataset.ovenId;
+    if (id) {
+        mssCloseModal('modalDitolak');
+        window.location.href = '/oven-results/' + id + '/edit';
     }
+});
     function mssOpenTerverifikasi() { mssOpenModal('modalTerverifikasi'); }
 
     function mssShowToast(msg) {
