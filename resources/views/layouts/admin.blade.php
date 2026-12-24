@@ -64,7 +64,7 @@
         .sidebar-footer { padding: 18px 20px 22px; border-top: 1px solid rgba(255,255,255,.2); }
         .sidebar-footer .status-info { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 12px; color: var(--mss-sidebar-text); }
         .sidebar-footer .status-info .label { font-weight: 600; letter-spacing: .5px; }
-        .sidebar-footer .btn-logout { width: 100%; min-height: 44px; background-color: #D0D8D2; border: 0; color: #DC2626; border-radius: 10px; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .sidebar-footer .btn-logout { width: 100%; min-height: 44px; background-color: #D0D8D2; border: 0; color: #DC2626; border-radius: 10px; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; }
         .sidebar-footer .btn-logout:hover { background-color: #fff; }
 
         .main-content { padding: 0; min-height: 100vh; }
@@ -108,6 +108,40 @@
         .status-menunggu { background: #FEF3C7; color: #92400E; }
         .status-terverifikasi { background: #DCFCE7; color: #166534; }
         .status-gagal { background: #FEE2E2; color: #991B1B; }
+
+        /* ===== M4: Modal Custom ===== */
+        .mss-modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,.5); backdrop-filter: blur(4px); z-index: 1070; display: none; align-items: center; justify-content: center; padding: 16px; }
+        .mss-modal-backdrop.show { display: flex; }
+        .mss-modal-box { background: #fff; border-radius: 16px; box-shadow: 0 20px 50px rgba(15,23,42,.25); width: 100%; max-width: 460px; padding: 28px; }
+        .mss-modal-box .mss-icon { width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 28px; }
+        .mss-modal-box .mss-icon.warn { background: #FDBA74; color: #fff; }
+        .mss-modal-box .mss-icon.danger { background: #DC2626; color: #fff; }
+        .mss-modal-box .mss-icon.success { background: #16A34A; color: #fff; }
+        .mss-modal-box .mss-icon.alert { background: #FEE2E2; color: #DC2626; }
+        .mss-modal-box h5 { font-size: 18px; font-weight: 700; color: #1F2937; margin: 0 0 8px; }
+        .mss-modal-box p { font-size: 14px; color: #64748B; margin: 0 0 20px; line-height: 1.5; }
+        .mss-modal-box .mss-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; padding-top: 16px; border-top: 1px solid #E2E8F0; }
+        .mss-modal-box .btn-mss { padding: 10px 20px; border-radius: 10px; font-size: 14px; font-weight: 600; min-height: 44px; cursor: pointer; border: 1px solid #D1D5DB; background: #fff; color: #374151; }
+        .mss-modal-box .btn-mss:hover { background: #F9FAFB; }
+        .mss-modal-box .btn-mss-primary { background: var(--mss-accent); color: #1F2937; border-color: var(--mss-accent); }
+        .mss-modal-box .btn-mss-primary:hover { background: var(--mss-accent-dark); }
+        .mss-modal-box .btn-mss-danger { background: #DC2626; color: #fff; border-color: #DC2626; }
+        .mss-modal-box .btn-mss-danger:hover { background: #B91C1C; }
+
+        /* ===== M4: Toast Melayang ===== */
+        .mss-toast { position: fixed; top: 24px; right: 24px; z-index: 1080; min-width: 320px; max-width: 400px; background: #fff; border-left: 4px solid #10B981; border-radius: 12px; box-shadow: 0 12px 28px rgba(15,23,42,.18); padding: 16px 20px; display: none; align-items: flex-start; gap: 12px; animation: mssSlideIn .3s ease; }
+        .mss-toast.show { display: flex; }
+        @keyframes mssSlideIn { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: translateX(0); } }
+        .mss-toast .mss-toast-icon { width: 32px; height: 32px; border-radius: 50%; background: #D1FAE5; color: #059669; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 16px; }
+        .mss-toast .mss-toast-content { flex: 1; }
+        .mss-toast .mss-toast-title { font-weight: 700; font-size: 14px; color: #1F2937; margin: 0 0 2px; }
+        .mss-toast .mss-toast-msg { font-size: 13px; color: #64748B; margin: 0; }
+        .mss-toast .mss-toast-close { background: none; border: none; color: #9CA3AF; font-size: 20px; cursor: pointer; padding: 0; line-height: 1; }
+        .mss-toast .mss-toast-close:hover { color: #4B5563; }
+
+        /* ===== M4: Tombol Detail Biru Outline (Riwayat) ===== */
+        .btn-detail-outline { background: #EFF6FF; border: 1px solid #BFDBFE; color: #1D4ED8; border-radius: 8px; padding: 6px 14px; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
+        .btn-detail-outline:hover { background: #DBEAFE; color: #1E40AF; }
     </style>
     @stack('styles')
 </head>
@@ -141,7 +175,6 @@
 
                 <div id="sidebarMenu" class="collapse d-md-flex flex-column flex-grow-1" style="min-height:0;">
                     <div class="sidebar-menu">
-                        {{-- M4: Sidebar role-aware --}}
                         @if($role === 'pengoven')
                             <a href="{{ route('pengoven.home') }}"
                                class="{{ request()->routeIs('pengoven.home') ? 'active' : '' }}">
@@ -183,12 +216,9 @@
                             <span class="label">KONEKSI SERVER</span>
                             <span>Status Aktif</span>
                         </div>
-                        <form action="{{ route('logout') }}" method="POST" style="margin:0;">
-                            @csrf
-                            <button type="submit" class="btn-logout">
-                                <i class="bi bi-box-arrow-right"></i> Keluar
-                            </button>
-                        </form>
+                        <button type="button" onclick="mssOpenLogout()" class="btn-logout">
+                            <i class="bi bi-box-arrow-right"></i> Keluar
+                        </button>
                     </div>
                 </div>
             </nav>
@@ -212,30 +242,156 @@
                 </div>
 
                 <div class="content-area">
-                    @if(session('success'))
-                        <div class="alert alert-success alert-dismissible fade show" role="alert">
-                            {{ session('success') }}
-                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-                        </div>
-                    @endif
-                    @if($errors->any())
-                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                            <ul class="mb-0">
-                                @foreach($errors->all() as $error)
-                                    <li>{{ $error }}</li>
-                                @endforeach
-                            </ul>
-                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-                        </div>
-                    @endif
-
                     @yield('content')
                 </div>
             </main>
         </div>
     </div>
 
+    <!-- ===== M4: Modal Menunggu Verifikasi ===== -->
+    <div class="mss-modal-backdrop" id="modalMenunggu">
+        <div class="mss-modal-box">
+            <div class="d-flex gap-3 mb-3">
+                <div class="mss-icon warn"><i class="bi bi-clock"></i></div>
+                <div>
+                    <h5>Menunggu Verifikasi Supervisor</h5>
+                    <p>Data hasil oven telah tersimpan disistem dan sedang dalam antrean pemeriksaan oleh supervisor. Anda akan menerima notifikasi setelah data diverifikasi.</p>
+                </div>
+            </div>
+            <div class="mss-actions">
+                <button class="btn-mss btn-mss-primary" onclick="mssCloseModal('modalMenunggu'); window.location.href='{{ route('pengoven.home') }}'">Tambah Hasil Oven Baru</button>
+                <button class="btn-mss" onclick="mssCloseModal('modalMenunggu'); window.location.href='{{ route('pengoven.home') }}'">Kembali ke Beranda</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== M4: Modal Input Ditolak ===== -->
+    <div class="mss-modal-backdrop" id="modalDitolak">
+        <div class="mss-modal-box">
+            <div class="d-flex gap-3 mb-3">
+                <div class="mss-icon danger"><i class="bi bi-x-lg"></i></div>
+                <div>
+                    <h5>Input Hasil Oven Ditolak</h5>
+                    <p>Hasil oven tidak lolos verifikasi supervisor karena ada ketidaksesuaian data atau standar mutu. Silahkan lakukan edit pada data yang diajukan tanpa perlu input dari awal.</p>
+                </div>
+            </div>
+            <div class="mss-actions">
+                <button class="btn-mss btn-mss-primary" id="btnEditDitolak">Edit Data & Kirim Ulang</button>
+                <button class="btn-mss" onclick="mssCloseModal('modalDitolak'); window.location.href='{{ route('pengoven.home') }}'">Kembali ke Beranda</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== M4: Modal Hasil Terverifikasi ===== -->
+    <div class="mss-modal-backdrop" id="modalTerverifikasi">
+        <div class="mss-modal-box">
+            <div class="d-flex gap-3 mb-3">
+                <div class="mss-icon success"><i class="bi bi-check-lg"></i></div>
+                <div>
+                    <h5>Hasil Oven Terverifikasi</h5>
+                    <p>Selamat! Data hasil oven Anda telah sukses diverifikasi oleh supervisor dan resmi tercatat ke dalam sistem stok gula semut.</p>
+                </div>
+            </div>
+            <div class="mss-actions">
+                <button class="btn-mss btn-mss-primary" onclick="mssCloseModal('modalTerverifikasi'); window.location.href='{{ route('oven.riwayat') }}'">Lihat Riwayat Input</button>
+                <button class="btn-mss" onclick="mssCloseModal('modalTerverifikasi'); window.location.href='{{ route('pengoven.home') }}'">Kembali ke Beranda</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== M4: Modal Konfirmasi Hapus ===== -->
+    <div class="mss-modal-backdrop" id="modalHapus">
+        <div class="mss-modal-box">
+            <div class="d-flex gap-3 mb-3">
+                <div class="mss-icon alert"><i class="bi bi-exclamation-triangle"></i></div>
+                <div>
+                    <h5>Konfirmasi Hapus Hasil Oven</h5>
+                    <p style="margin-bottom: 12px;">Tindakan ini akan menghapus catatan mutasi stok terkait</p>
+                    <p style="color: #374151; font-weight: 500;">Apakah Anda yakin ingin menghapus data hasil oven ini?</p>
+                </div>
+            </div>
+            <div class="mss-actions">
+                <button class="btn-mss" onclick="mssCloseModal('modalHapus')">Batal</button>
+                <form id="formHapusOven" method="POST" class="d-inline">@csrf @method('DELETE')
+                    <button type="submit" class="btn-mss btn-mss-danger">Ya, Hapus</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== M4: Modal Logout ===== -->
+    <div class="mss-modal-backdrop" id="modalLogout">
+        <div class="mss-modal-box">
+            <div class="d-flex gap-3 mb-3">
+                <div class="mss-icon alert"><i class="bi bi-box-arrow-right"></i></div>
+                <div>
+                    <h5>Ingin keluar dari akun?</h5>
+                    <p>Sesi Anda akan diakhiri dan Anda perlu masuk kembali untuk mengakses akun</p>
+                </div>
+            </div>
+            <div class="mss-actions">
+                <button class="btn-mss" onclick="mssCloseModal('modalLogout')">Batal</button>
+                <form action="{{ route('logout') }}" method="POST" class="d-inline">@csrf
+                    <button type="submit" class="btn-mss btn-mss-danger">Ya, Keluar</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== M4: Toast Melayang ===== -->
+    <div class="mss-toast" id="mssToast">
+        <div class="mss-toast-icon"><i class="bi bi-check-lg"></i></div>
+        <div class="mss-toast-content">
+            <p class="mss-toast-title">Berhasil!</p>
+            <p class="mss-toast-msg" id="mssToastMsg">Pesan sukses</p>
+        </div>
+        <button class="mss-toast-close" onclick="mssCloseToast()">&times;</button>
+    </div>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+    // M4: Modal Functions
+    function mssOpenModal(id) { document.getElementById(id).classList.add('show'); }
+    function mssCloseModal(id) { document.getElementById(id).classList.remove('show'); }
+    function mssOpenHapus(id) {
+        document.getElementById('formHapusOven').action = '/oven-results/' + id;
+        mssOpenModal('modalHapus');
+    }
+    function mssOpenLogout() { mssOpenModal('modalLogout'); }
+    function mssOpenEditDitolak(id) {
+        document.getElementById('btnEditDitolak').onclick = function() {
+            mssCloseModal('modalDitolak');
+            window.location.href = '/oven-results/' + id + '/edit';
+        };
+        mssOpenModal('modalDitolak');
+    }
+    function mssOpenTerverifikasi() { mssOpenModal('modalTerverifikasi'); }
+
+    // M4: Toast Functions
+    function mssShowToast(msg) {
+        document.getElementById('mssToastMsg').textContent = msg;
+        document.getElementById('mssToast').classList.add('show');
+        setTimeout(() => mssCloseToast(), 4000);
+    }
+    function mssCloseToast() { document.getElementById('mssToast').classList.remove('show'); }
+
+    // Tutup modal kalau klik di luar
+    document.querySelectorAll('.mss-modal-backdrop').forEach(el => {
+        el.addEventListener('click', function(e) {
+            if (e.target === this) this.classList.remove('show');
+        });
+    });
+
+    // Auto-show toast kalau ada session success
+    @if(session('success') && !session('show_modal_menunggu'))
+        mssShowToast("{{ session('success') }}");
+    @endif
+
+    // Auto-open modal menunggu setelah submit form tambah/update
+    @if(session('show_modal_menunggu'))
+        setTimeout(() => mssOpenModal('modalMenunggu'), 100);
+    @endif
+    </script>
     @stack('scripts')
 </body>
 </html>
