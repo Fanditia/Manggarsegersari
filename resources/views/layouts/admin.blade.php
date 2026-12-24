@@ -262,7 +262,7 @@
                 </div>
             </div>
             <div class="mss-actions">
-                <button class="btn-mss btn-mss-primary" onclick="mssCloseModal('modalMenunggu'); window.location.href='{{ route('pengoven.home') }}'">Tambah Hasil Oven Baru</button>
+                <button class="btn-mss btn-mss-primary" onclick="mssCloseModal('modalMenunggu'); openModalTambah()">Tambah Hasil Oven Baru</button>
                 <button class="btn-mss" onclick="mssCloseModal('modalMenunggu'); window.location.href='{{ route('pengoven.home') }}'">Kembali ke Beranda</button>
             </div>
         </div>
@@ -367,6 +367,16 @@
     }
     function mssOpenTerverifikasi() { mssOpenModal('modalTerverifikasi'); }
     function mssOpenMenunggu() { mssOpenModal('modalMenunggu'); }
+
+    // Buka modal Tambah tanpa reload (kalau ada di halaman), fallback reload kalau nggak ada
+    function openModalTambah() {
+        const el = document.getElementById('modalTambah');
+        if (el) {
+            new bootstrap.Modal(el).show();
+        } else {
+            window.location.href = '{{ route('pengoven.home') }}';
+        }
+    }
 
     document.getElementById('btnEditDitolak').addEventListener('click', function() {
         const id = this.dataset.ovenId;
