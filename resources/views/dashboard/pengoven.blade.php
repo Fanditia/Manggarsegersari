@@ -73,17 +73,24 @@
                         @endif
                     </td>
                     <td class="text-center">
-                        <button class="btn btn-sm btn-outline-primary me-1"
-                            onclick="showDetail('{{ $oven->tanggal->format('d/m/Y') }}', '{{ \Carbon\Carbon::parse($oven->waktu)->format('H.i') }}', '{{ addslashes($oven->varian) }}', '{{ $oven->hasil_oven_ton }}', '{{ addslashes($oven->operator) }}', '{{ addslashes($oven->keterangan ?? '') }}', '{{ $oven->status }}')">
-                            <i class="bi bi-eye"></i> Detail
-                        </button>
-                        @if($oven->status !== 'terverifikasi')
-                        <form method="POST" action="{{ route('oven-results.destroy', $oven->id) }}" class="d-inline" onsubmit="return confirm('Apakah Anda yakin ingin menghapus data hasil oven ini?')">
-                            @csrf @method('DELETE')
-                            <button type="submit" class="btn btn-sm btn-outline-danger">
-                                <i class="bi bi-trash"></i>
+                        @if($oven->status === 'terverifikasi')
+                            <button class="btn btn-sm btn-outline-primary me-1" onclick="mssOpenTerverifikasi()">
+                                <i class="bi bi-eye"></i> Detail
                             </button>
-                        </form>
+                        @elseif($oven->status === 'ditolak')
+                            <button class="btn btn-sm btn-outline-primary me-1" onclick="mssOpenEditDitolak({{ $oven->id }})">
+                                <i class="bi bi-eye"></i> Detail
+                            </button>
+                        @else
+                            <button class="btn btn-sm btn-outline-primary me-1"
+                                onclick="showDetail('{{ $oven->tanggal->format('d/m/Y') }}', '{{ \Carbon\Carbon::parse($oven->waktu)->format('H.i') }}', '{{ addslashes($oven->varian) }}', '{{ $oven->hasil_oven_ton }}', '{{ addslashes($oven->operator) }}', '{{ addslashes($oven->keterangan ?? '') }}', '{{ $oven->status }}')">
+                                <i class="bi bi-eye"></i> Detail
+                            </button>
+                        @endif
+                        @if($oven->status !== 'terverifikasi')
+                        <button class="btn btn-sm btn-outline-danger" onclick="mssOpenHapus({{ $oven->id }})">
+                            <i class="bi bi-trash"></i>
+                        </button>
                         @endif
                     </td>
                 </tr>
@@ -156,7 +163,7 @@
     </div>
 </div>
 
-<!-- Modal Detail -->
+<!-- Modal Detail (untuk status menunggu) -->
 <div class="modal fade" id="modalDetail" tabindex="-1">
     <div class="modal-dialog modal-lg modal-dialog-centered">
         <div class="modal-content">
