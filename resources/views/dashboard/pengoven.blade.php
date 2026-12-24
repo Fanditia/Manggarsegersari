@@ -83,8 +83,7 @@
                                     <i class="bi bi-eye"></i> Detail
                                 </button>
                             @else
-                                <button class="btn btn-sm" style="background:#fff;border:1px solid #D1D5DB;color:#374151;"
-                                    onclick="showDetail('{{ $oven->tanggal->format('d/m/Y') }}', '{{ \Carbon\Carbon::parse($oven->waktu)->format('H.i') }}', '{{ addslashes($oven->varian) }}', '{{ $oven->hasil_oven_ton }}', '{{ addslashes($oven->operator) }}', '{{ addslashes($oven->keterangan ?? '') }}', '{{ $oven->status }}')">
+                                <button class="btn btn-sm" style="background:#fff;border:1px solid #D1D5DB;color:#374151;" onclick="mssOpenMenunggu()">
                                     <i class="bi bi-eye"></i> Detail
                                 </button>
                             @endif
@@ -163,7 +162,7 @@
     </div>
 </div>
 
-<!-- Modal Detail (status menunggu) -->
+<!-- Modal Detail (untuk Riwayat) -->
 <div class="modal fade" id="modalDetail" tabindex="-1">
     <div class="modal-dialog modal-lg modal-dialog-centered">
         <div class="modal-content">
