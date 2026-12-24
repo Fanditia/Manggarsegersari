@@ -23,7 +23,7 @@ class OvenResultController extends Controller
         return view('dashboard.pengoven', compact('ovens', 'totalHasil', 'totalBatch', 'lastOven'));
     }
 
-    // 2. Simpan Data Baru
+    // 2. Simpan Data Baru → Trigger Modal Menunggu
     public function store(Request $request)
     {
         $validated = $request->validate([
@@ -39,7 +39,7 @@ class OvenResultController extends Controller
         OvenResult::create($validated);
 
         return redirect()->route('pengoven.home')
-            ->with('success', 'Data hasil oven telah tersimpan. Menunggu verifikasi supervisor.');
+            ->with('show_modal_menunggu', true);
     }
 
     // 3. Lihat Detail
@@ -56,7 +56,7 @@ class OvenResultController extends Controller
         return view('oven.edit', compact('oven'));
     }
 
-    // 5. Update (Kirim Ulang)
+    // 5. Update (Kirim Ulang) → Trigger Modal Menunggu
     public function update(Request $request, $id)
     {
         $oven = OvenResult::findOrFail($id);
@@ -75,10 +75,10 @@ class OvenResultController extends Controller
         $oven->save();
 
         return redirect()->route('pengoven.home')
-            ->with('success', 'Data hasil oven berhasil dikirim ulang. Menunggu verifikasi.');
+            ->with('show_modal_menunggu', true);
     }
 
-    // 6. Hapus Data
+    // 6. Hapus Data → Trigger Toast Melayang
     public function destroy($id)
     {
         $oven = OvenResult::findOrFail($id);
