@@ -84,27 +84,75 @@ class DashboardController extends Controller
                 'verified' => false,
             ],
         ];
+        
+        $stateMap = session('supervisor_verifikasi_state', []);
+        $offset = (int) session('supervisor_perlu_cek_offset', 0);
+
+        foreach ($verifikasiList as &$item) {
+            $id = $item['id'] ?? null;
+            if ($id !== null && isset($stateMap[$id])) {
+                $item['status'] = $stateMap[$id]['status'];
+                $item['verified'] = $stateMap[$id]['status'] === 'approved';
+                $item['verified_by'] = $stateMap[$id]['verified_by'];
+            }
+        }
+        unset($item);
+
+        $ringkasan['perlu_cek'] = max(0, (int) ($ringkasan['perlu_cek'] ?? 0) - $offset);
 
         return view('dashboard.supervisor', compact('ringkasan', 'daftarPo', 'verifikasiList', 'status', 'search'));
     }
 
     public function verifikasi(Request $request, $id)
     {
-        $request->validate([
-            'catatan' => 'nullable|string|max:250',
+        $verifikasiState = session('supervisor_verifikasi_state', []);
+        $wasProcessed = isset($verifikasiState[$id]);
+
+        $verifikasiState[$id] = [
+            'status'      => 'approved',
+            'verified_by' => 'Supervisor ' . ($request->user()->name ?? 'Ade'),
+            'catatan'     => $request->input('catatan'),
+        ];
+        
+        $offset = (int) session('supervisor_perlu_cek_offset', 0);
+         if (!$wasProcessed) {
+            $offset++;
+            }
+        
+        session([
+            'supervisor_verifikasi_state'   => $verifikasiState,
+            'supervisor_perlu_cek_offset' => $offset,
         ]);
-
-        // catatan: update status data & simpan ke audit log
-        return back()->with('success', 'Proses Verifikasi data berhasil');
-    }
-
-    public function revisi(Request $request, $id)
-    {
-        $request->validate([
-            'catatan' => 'nullable|string|max:250',
-        ]);
-
-        // catatan: simpan laporan selisih ke database
-        return back()->with('success', 'Laporan selisih berhasil dikirim');
+        
+        return redirect()
+        ->route('supervisor.dashboard')
+        ->with('success', 'Proses Verifikasi data berhasil');
+        }
+        
+        public function revisi(Request $request, $id)
+        {
+            $verifikasiState = session('supervisor_verifikasi_state', []);
+            $wasProcessed = isset($verifikasiState[$id]);
+            
+            $verifikasiState[$id] = [
+                'status'      => 'revised',
+                'verified_by' => 'Supervisor ' . ($request->user()->name ?? 'Ade'),
+                'catatan'     => $request->input('catatan'),
+            ];
+            
+            $offset = (int) session('supervisor_perlu_cek_offset', 0);
+            if (!$wasProcessed) {
+                $offset++;
+                }
+                
+            session([
+                'supervisor_verifikasi_state'   => $verifikasiState,
+                'supervisor_perlu_cek_offset' => $offset,
+            ]);
+            
+            return redirect()
+             ->route('supervisor.dashboard')
+             ->with('success', 'Laporan selisih / revisi berhasil dikirim');
+        
     }
 }
