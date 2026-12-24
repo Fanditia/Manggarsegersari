@@ -9,21 +9,21 @@
         <div class="stat-card">
             <div class="stat-label">Total Hasil Oven Bulan Ini</div>
             <div class="stat-value">{{ number_format($totalHasil ?? 0, 0) }} <span class="stat-unit">Ton</span></div>
-            <small class="text-muted">Hasil produksi gula semut</small>
+            <small>Hasil produksi gula semut</small>
         </div>
     </div>
     <div class="col-md-4">
         <div class="stat-card">
             <div class="stat-label">Jumlah Pengovenan</div>
             <div class="stat-value">{{ $totalBatch ?? 0 }} <span class="stat-unit">Batch Selesai</span></div>
-            <small class="text-muted">Terakhir dioven: {{ $lastOven ? \Carbon\Carbon::parse($lastOven->waktu)->format('H:i') : '—' }} WIB</small>
+            <small>Terakhir dioven: {{ $lastOven ? \Carbon\Carbon::parse($lastOven->waktu)->format('H:i') : '—' }} WIB</small>
         </div>
     </div>
     <div class="col-md-4">
         <div class="stat-card">
             <div class="stat-label">Varian Terakhir Dioven</div>
-            <div class="stat-value" style="font-size:22px;">{{ $lastOven->varian ?? 'Gula Nira Kelapa Aren' }}</div>
-            <small class="text-muted">Input terakhir: {{ $lastOven ? number_format($lastOven->hasil_oven_ton, 0) : 100 }} Ton</small>
+            <div class="stat-value" style="font-size:26px;">{{ $lastOven->varian ?? 'Gula Nira Kelapa Aren' }}</div>
+            <small>Input terakhir: {{ $lastOven ? number_format($lastOven->hasil_oven_ton, 0) : 100 }} Ton</small>
         </div>
     </div>
 </div>
@@ -73,25 +73,25 @@
                         @endif
                     </td>
                     <td class="text-center">
-                        {{-- Tombol Detail: netral (putih/abu) sesuai Figma, logika beda per status --}}
-                        @if($oven->status === 'terverifikasi')
-                            <button class="btn btn-sm me-1" style="background:#fff;border:1px solid #D1D5DB;color:#374151;" onclick="mssOpenTerverifikasi()">
-                                <i class="bi bi-eye"></i> Detail
+                        <div class="d-flex align-items-center justify-content-center gap-2" style="white-space:nowrap;">
+                            @if($oven->status === 'terverifikasi')
+                                <button class="btn btn-sm" style="background:#fff;border:1px solid #D1D5DB;color:#374151;" onclick="mssOpenTerverifikasi()">
+                                    <i class="bi bi-eye"></i> Detail
+                                </button>
+                            @elseif($oven->status === 'ditolak')
+                                <button class="btn btn-sm" style="background:#fff;border:1px solid #D1D5DB;color:#374151;" onclick="mssOpenEditDitolak({{ $oven->id }})">
+                                    <i class="bi bi-eye"></i> Detail
+                                </button>
+                            @else
+                                <button class="btn btn-sm" style="background:#fff;border:1px solid #D1D5DB;color:#374151;"
+                                    onclick="showDetail('{{ $oven->tanggal->format('d/m/Y') }}', '{{ \Carbon\Carbon::parse($oven->waktu)->format('H.i') }}', '{{ addslashes($oven->varian) }}', '{{ $oven->hasil_oven_ton }}', '{{ addslashes($oven->operator) }}', '{{ addslashes($oven->keterangan ?? '') }}', '{{ $oven->status }}')">
+                                    <i class="bi bi-eye"></i> Detail
+                                </button>
+                            @endif
+                            <button class="btn btn-sm" style="background:#FEE2E2;border:1px solid #FECACA;color:#DC2626;" onclick="mssOpenHapus({{ $oven->id }})">
+                                <i class="bi bi-trash"></i>
                             </button>
-                        @elseif($oven->status === 'ditolak')
-                            <button class="btn btn-sm me-1" style="background:#fff;border:1px solid #D1D5DB;color:#374151;" onclick="mssOpenEditDitolak({{ $oven->id }})">
-                                <i class="bi bi-eye"></i> Detail
-                            </button>
-                        @else
-                            <button class="btn btn-sm me-1" style="background:#fff;border:1px solid #D1D5DB;color:#374151;"
-                                onclick="showDetail('{{ $oven->tanggal->format('d/m/Y') }}', '{{ \Carbon\Carbon::parse($oven->waktu)->format('H.i') }}', '{{ addslashes($oven->varian) }}', '{{ $oven->hasil_oven_ton }}', '{{ addslashes($oven->operator) }}', '{{ addslashes($oven->keterangan ?? '') }}', '{{ $oven->status }}')">
-                                <i class="bi bi-eye"></i> Detail
-                            </button>
-                        @endif
-                        {{-- Tombol Hapus: muncul di SEMUA baris (termasuk Terverifikasi) sesuai Figma --}}
-                        <button class="btn btn-sm" style="background:#FEE2E2;border:1px solid #FECACA;color:#DC2626;" onclick="mssOpenHapus({{ $oven->id }})">
-                            <i class="bi bi-trash"></i>
-                        </button>
+                        </div>
                     </td>
                 </tr>
                 @empty
