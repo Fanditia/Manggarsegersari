@@ -73,25 +73,25 @@
                         @endif
                     </td>
                     <td class="text-center">
+                        {{-- Tombol Detail: netral (putih/abu) sesuai Figma, logika beda per status --}}
                         @if($oven->status === 'terverifikasi')
-                            <button class="btn btn-sm btn-outline-primary me-1" onclick="mssOpenTerverifikasi()">
+                            <button class="btn btn-sm me-1" style="background:#fff;border:1px solid #D1D5DB;color:#374151;" onclick="mssOpenTerverifikasi()">
                                 <i class="bi bi-eye"></i> Detail
                             </button>
                         @elseif($oven->status === 'ditolak')
-                            <button class="btn btn-sm btn-outline-primary me-1" onclick="mssOpenEditDitolak({{ $oven->id }})">
+                            <button class="btn btn-sm me-1" style="background:#fff;border:1px solid #D1D5DB;color:#374151;" onclick="mssOpenEditDitolak({{ $oven->id }})">
                                 <i class="bi bi-eye"></i> Detail
                             </button>
                         @else
-                            <button class="btn btn-sm btn-outline-primary me-1"
+                            <button class="btn btn-sm me-1" style="background:#fff;border:1px solid #D1D5DB;color:#374151;"
                                 onclick="showDetail('{{ $oven->tanggal->format('d/m/Y') }}', '{{ \Carbon\Carbon::parse($oven->waktu)->format('H.i') }}', '{{ addslashes($oven->varian) }}', '{{ $oven->hasil_oven_ton }}', '{{ addslashes($oven->operator) }}', '{{ addslashes($oven->keterangan ?? '') }}', '{{ $oven->status }}')">
                                 <i class="bi bi-eye"></i> Detail
                             </button>
                         @endif
-                        @if($oven->status !== 'terverifikasi')
-                        <button class="btn btn-sm btn-outline-danger" onclick="mssOpenHapus({{ $oven->id }})">
+                        {{-- Tombol Hapus: muncul di SEMUA baris (termasuk Terverifikasi) sesuai Figma --}}
+                        <button class="btn btn-sm" style="background:#FEE2E2;border:1px solid #FECACA;color:#DC2626;" onclick="mssOpenHapus({{ $oven->id }})">
                             <i class="bi bi-trash"></i>
                         </button>
-                        @endif
                     </td>
                 </tr>
                 @empty
@@ -163,7 +163,7 @@
     </div>
 </div>
 
-<!-- Modal Detail (untuk status menunggu) -->
+<!-- Modal Detail (status menunggu) -->
 <div class="modal fade" id="modalDetail" tabindex="-1">
     <div class="modal-dialog modal-lg modal-dialog-centered">
         <div class="modal-content">
