@@ -268,9 +268,7 @@
                         <small>{{ now()->translatedFormat('l, d F Y') }} | Pabrik Cilongok</small>
                     </div>
                     <div class="topbar-actions">
-                        <a href="#" class="btn-download">
-                            <i class="bi bi-download"></i> Unduh laporan Pdf/Excel
-                        </a>
+
                         <div class="user-profile">
                             <div class="user-avatar">{{ $inisial }}</div>
                             <div class="user-info">
