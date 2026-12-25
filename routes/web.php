@@ -130,7 +130,11 @@ Route::middleware(['auth', 'role:supervisor'])->get('/supervisor/dashboard', fun
     return view()->exists('dashboard.supervisor') ? view('dashboard.supervisor') : 'Dashboard Supervisor';
 })->name('supervisor.dashboard');
 
-Route::middleware(['auth', 'role:pengoven'])->get('/pengoven/home', fn () => view('dashboard.pengoven'))->name('pengoven.home');
+Route::middleware(['auth', 'role:pengoven'])->group(function () {
+    Route::get('/pengoven/home', [App\Http\Controllers\OvenResultController::class, 'index'])->name('pengoven.home');
+    Route::get('/pengoven/riwayat', [App\Http\Controllers\OvenResultController::class, 'riwayat'])->name('oven.riwayat');
+    Route::resource('oven-results', App\Http\Controllers\OvenResultController::class)->except(['index']);
+});
 
 // Route M2
 Route::middleware(['auth', 'role:supervisor'])->group(function () {
