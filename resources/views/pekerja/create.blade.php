@@ -17,8 +17,8 @@
                 <label class="form-label">Divisi <span class="text-danger">*</span></label>
                 <select name="divisi" class="form-select @error('divisi') is-invalid @enderror" required>
                     <option value="">-- Pilih Divisi --</option>
-                    <option value="Dapur" {{ old('divisi') == 'Dapur' ? 'selected' : '' }}>Dapur</option>
-                    <option value="Oven" {{ old('divisi') == 'Oven' ? 'selected' : '' }}>Oven</option>
+                    <option value="Dapur" {{ old('divisi') == 'Dapur' ? 'selected' : '' }}>Dapur Pemasak</option>
+                    <option value="Oven" {{ old('divisi') == 'Oven' ? 'selected' : '' }}>Operator Oven</option>
                     <option value="Mixing" {{ old('divisi') == 'Mixing' ? 'selected' : '' }}>Mixing</option>
                     <option value="Packing" {{ old('divisi') == 'Packing' ? 'selected' : '' }}>Packing</option>
                     <option value="Muat" {{ old('divisi') == 'Muat' ? 'selected' : '' }}>Muat</option>

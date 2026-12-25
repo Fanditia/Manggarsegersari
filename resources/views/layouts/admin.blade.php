@@ -4,18 +4,36 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Manggarsegersari')</title>
-    <!-- Bootstrap 5 CSS -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+
     <style>
+    @media (max-width: 991.98px) {
+        .topbar, .content-area { padding-left: 20px; padding-right: 20px; }
+    }
+    @media (max-width: 767.98px) {
+        .sidebar { min-height: auto; }
+        .sidebar-header { padding: 12px 16px; }
+        .sidebar-menu { padding: 8px 12px; }
+        .topbar-actions { width: 100%; justify-content: space-between; }
+        .btn-download { flex: 1; justify-content: center; }
+        .seg { width: 100%; }
+        .seg a { flex: 1; justify-content: center; }
+        .panel form .form-control, .panel form .form-select { width: 100% !important; }
+        .mitra-card { flex-direction: column; align-items: flex-start; }
+        .table-responsive { -webkit-overflow-scrolling: touch; }
+        .table th, .table td { white-space: nowrap; }
+    }
         :root {
             --sidebar-bg: #00703c;
             --sidebar-hover: #005c31;
             --sidebar-active: #f5b932;
             --sidebar-text: #ecfdf5;
         }
-        
+
         body {
             background-color: #f2f7f6;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -329,39 +347,36 @@
                         <i class="bi bi-house-door-fill"></i> Beranda
                     </a>
 
-                    @if(optional(Auth::user())->role === 'supervisor')
-                        <a href="/produk" class="{{ request()->is('produk*') ? 'active' : '' }}">
-                            <i class="bi bi-box-seam-fill"></i> Manajemen Stok
-                        </a>
-                        <a href="/po" class="{{ request()->is('po*') ? 'active' : '' }}">
-                            <i class="bi bi-truck"></i> Pesanan &amp; PO Buyer
-                        </a>
-                        <a href="/mitra" class="{{ request()->is('mitra*') ? 'active' : '' }}">
-                            <i class="bi bi-people-fill"></i> Administrasi &amp; Mitra
-                        </a>
-                    @else
-                        <a href="/pengoven/rekap" class="{{ request()->is('pengoven/rekap*') ? 'active' : '' }}">
-                            <i class="bi bi-fire"></i> Rekap Pengovenan
-                        </a>
-                        <a href="/pengoven/riwayat" class="{{ request()->is('pengoven/riwayat*') ? 'active' : '' }}">
-                            <i class="bi bi-clock-history"></i> Riwayat Input
-                        </a>
-                    @endif
-                </div>
+                            @if(Route::has('produksi-stok.index'))
+                                <a href="{{ route('produksi-stok.index') }}"
+                                   class="{{ request()->is('produksi-stok*') ? 'active' : '' }}">
+                                    <i class="bi bi-box-seam-fill"></i> Manajemen Stok
+                                </a>
+                            @endif
 
-                <div class="sidebar-footer">
-                    <div class="status-info">
-                        <span class="label">KONEKSI SERVER</span>
-                        <span class="status">Status Aktif</span>
+                            @if(Route::has('purchase-orders.index'))
+                                <a href="{{ route('purchase-orders.index') }}"
+                                   class="{{ request()->is('purchase-orders*') ? 'active' : '' }}">
+                                    <i class="bi bi-truck"></i> Pesanan &amp; PO Buyer
+                                </a>
+                            @endif
+
+                            <a href="{{ route('output-pekerja.index') }}"
+                               class="{{ request()->is('output-pekerja*') || request()->is('pekerja*') || request()->is('mitra*') ? 'active' : '' }}">
+                                <i class="bi bi-people-fill"></i> Administrasi &amp; Mitra
+                            </a>
                     </div>
-                    <form action="{{ route('logout') }}" method="POST" style="margin:0;">
-                        @csrf
-                        <button type="submit" class="btn-logout">
+
+                    <div class="sidebar-footer">
+                        <div class="status-info">
+                            <span class="label">KONEKSI SERVER</span>
+                            <span>Status Aktif</span>
+                        </div>
+                        <button type="button" onclick="mssOpenLogout()" class="btn-logout">
                             <i class="bi bi-box-arrow-right"></i> Keluar
                         </button>
-                    </form>
-                </div>
-            </nav>
+                    </div>
+                 </nav>
 
             <main class="col-md-10 main-content">
                 <div class="topbar">

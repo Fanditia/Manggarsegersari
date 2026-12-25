@@ -1,11 +1,11 @@
 <?php
 use App\Http\Controllers\AuthController;
-use App\Http\Controllers\RegisterController;
-use App\Http\Controllers\ProdukController;
-use App\Http\Controllers\MitraController;
-use App\Http\Controllers\KategoriTransaksiController;
-use App\Http\Controllers\PekerjaController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\MitraController;
+use App\Http\Controllers\OutputPekerjaController;
+use App\Http\Controllers\PekerjaController;
+use App\Http\Controllers\ProductionStockController;
+use App\Http\Controllers\RegisterController;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
@@ -127,23 +127,26 @@ Route::middleware('auth')->get('/dashboard', function (Request $request) {
     return redirect($target === '/dashboard' ? '/pengoven/home' : $target);
 })->name('dashboard');
 
-Route::middleware(['auth', 'role:supervisor'])->get('/supervisor/dashboard', function () {
-    return view()->exists('dashboard.supervisor') ? view('dashboard.supervisor') : redirect()->route('beranda');
-})->name('supervisor.dashboard');
-
-Route::middleware(['auth', 'role:pengoven'])->get('/pengoven/home', fn () => view('dashboard.pengoven'))->name('pengoven.home');
+Route::middleware(['auth', 'role:pengoven'])->group(function () {
+    Route::get('/pengoven/home', [App\Http\Controllers\OvenResultController::class, 'index'])->name('pengoven.home');
+    Route::get('/pengoven/riwayat', [App\Http\Controllers\OvenResultController::class, 'riwayat'])->name('oven.riwayat');
+    Route::resource('oven-results', App\Http\Controllers\OvenResultController::class)->except(['index']);
+});
 
 // Route M2
 Route::middleware(['auth', 'role:supervisor'])->group(function () {
-    Route::resource('produk', ProdukController::class);
-    Route::resource('mitra', MitraController::class);
-    Route::resource('kategori-transaksi', KategoriTransaksiController::class);
-    Route::resource('pekerja', PekerjaController::class);
+Route::resource('output-pekerja', OutputPekerjaController::class)->except(['show', 'create', 'edit']);
+Route::resource('mitra', MitraController::class)->except('show');
+Route::resource('pekerja', PekerjaController::class)->except('show');
+// Route M3 - Produksi Stok Harian
+Route::get('produksi-stok/csv', [ProductionStockController::class, 'exportCsv'])->name('produksi-stok.csv');
+Route::resource('produksi-stok', ProductionStockController::class);
 });
+
 
 // Route M6 (Dashboard Supervisor)
 Route::middleware(['auth', 'role:supervisor'])->group(function () {
-    Route::get('//supervisor/dashboard', [DashboardController::class, 'index'])->name('supervisor.dashboard');
+    Route::get('/supervisor/dashboard', [DashboardController::class, 'index'])->name('supervisor.dashboard');
     Route::get('/beranda', fn (Request $request) => redirect()->route('supervisor.dashboard', $request->query()))->name('beranda');
     Route::post('/verifikasi/{id}', [DashboardController::class, 'verifikasi'])->name('data.verifikasi');
     Route::post('/verifikasi/{id}/revisi', [DashboardController::class, 'revisi'])->name('data.revisi');
