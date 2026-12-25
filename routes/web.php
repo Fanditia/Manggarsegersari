@@ -11,9 +11,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('landing');
-})->name('home');
+require __DIR__.'/publik.php';
 
 // Route M1
 Route::middleware('guest')->group(function () {
