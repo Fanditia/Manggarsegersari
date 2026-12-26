@@ -362,9 +362,10 @@
                             @endif
 
                             <a href="{{ route('output-pekerja.index') }}"
-                               class="{{ request()->is('output-pekerja*') || request()->is('pekerja*') || request()->is('mitra*') ? 'active' : '' }}">
-                                <i class="bi bi-people-fill"></i> Administrasi &amp; Mitra
+                                class="{{request()->is('output-pekerja*') || request()->is('pekerja*') || request()->is('mitra*') || request()->is('transaksi-keuangan*') || request()->is('laporan-rekapitulasi*')}}">
+                                    <i class="bi bi-people-fill"></i> Administrasi &amp; Mitra
                             </a>
+
                     </div>
 
                     <div class="sidebar-footer">
