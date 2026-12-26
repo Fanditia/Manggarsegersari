@@ -13,6 +13,7 @@ class DatabaseSeeder extends Seeder
             PilihanTetapSeeder::class,
             ProductionStockSeeder::class,
             OvenResultSeeder::class,
+            PurchaseOrderSeeder::class,
         ]);
     }
 }
