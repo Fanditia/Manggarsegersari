@@ -277,9 +277,9 @@ $jumlahPerluCek = $ringkasan['perlu_cek'] ?? $belumDicek;
             <h2>Selamat Datang</h2>
             <p>Ringkasan stok gula semut, arus kas harian, dan monitoring mitra penderes Cilongok.</p>
         </div>
-        <button type="button" class="btn-catatan-pill">
+        <a href="{{ route('transaksi-keuangan.index') }}" class="btn-catatan-pill text-decoration-none">
             <i class="bi bi-file-text me-1"></i> Catatan Transaksi
-        </button>
+        </a>
     </div>
 
 <div class="row g-3 mb-4">
