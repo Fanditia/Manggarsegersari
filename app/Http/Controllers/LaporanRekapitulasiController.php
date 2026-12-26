@@ -23,10 +23,9 @@ class LaporanRekapitulasiController extends Controller
         }
 
         $periodDates = Transaction::query()
-            ->selectRaw("DATE_FORMAT(transaction_date, '%Y-%m') as ym")
-            ->distinct()
-            ->orderByDesc('ym')
-            ->pluck('ym');
+            ->pluck('transaction_date')
+            ->map(fn ($date) => Carbon::parse($date)->format('Y-m'))
+            ->unique();
 
         $periods = collect([$currentPeriod, $prevPeriod, '2026-10', '2026-09'])
             ->merge($periodDates)
