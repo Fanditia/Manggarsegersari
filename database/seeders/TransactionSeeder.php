@@ -82,17 +82,12 @@ class TransactionSeeder extends Seeder
             ],
         ];
 
+        if (Transaction::exists()) {
+            return;
+        }
+
         foreach ($rows as $row) {
-            Transaction::firstOrCreate(
-                [
-                    'type'             => $row['type'],
-                    'transaction_date' => $row['transaction_date'],
-                    'category'         => $row['category'],
-                    'description'      => $row['description'],
-                    'amount'           => $row['amount'],
-                ],
-                $row
-            );
+            Transaction::create($row);
         }
     }
 }
