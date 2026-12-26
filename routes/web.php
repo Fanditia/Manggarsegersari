@@ -6,6 +6,8 @@ use App\Http\Controllers\OutputPekerjaController;
 use App\Http\Controllers\PekerjaController;
 use App\Http\Controllers\ProductionStockController;
 use App\Http\Controllers\RegisterController;
+use App\Http\Controllers\TransactionController;
+use App\Http\Controllers\LaporanRekapitulasiController;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
@@ -150,4 +152,13 @@ Route::middleware(['auth', 'role:supervisor'])->group(function () {
     Route::get('/beranda', fn (Request $request) => redirect()->route('supervisor.dashboard', $request->query()))->name('beranda');
     Route::post('/verifikasi/{id}', [DashboardController::class, 'verifikasi'])->name('data.verifikasi');
     Route::post('/verifikasi/{id}/revisi', [DashboardController::class, 'revisi'])->name('data.revisi');
+
+    // Catatan Transaksi
+    Route::resource('transaksi-keuangan', TransactionController::class)
+        ->only(['index', 'store', 'update', 'destroy'])
+        ->names('transaksi-keuangan');
+    
+    // Laporan Rekapitulasi Owner
+    Route::get('/laporan-rekapitulasi', [LaporanRekapitulasiController::class, 'index'])->name('laporan.index');
+    Route::get('/laporan-rekapitulasi/export', [LaporanRekapitulasiController::class, 'export'])->name('laporan.export');
 });
