@@ -5,6 +5,7 @@ use App\Http\Controllers\OutputPekerjaController;
 use App\Http\Controllers\MitraController;
 use App\Http\Controllers\PekerjaController;
 use App\Http\Controllers\ProductionStockController;
+use App\Http\Controllers\PurchaseOrderController;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
@@ -144,4 +145,6 @@ Route::resource('pekerja', PekerjaController::class)->except('show');
 // Route M3 - Produksi Stok Harian
 Route::get('produksi-stok/csv', [ProductionStockController::class, 'exportCsv'])->name('produksi-stok.csv');
 Route::resource('produksi-stok', ProductionStockController::class);
+// Route M5
+Route::resource ('purchase-orders', PurchaseOrderController::class);
 });
