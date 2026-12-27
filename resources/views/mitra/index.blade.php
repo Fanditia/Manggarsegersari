@@ -43,11 +43,11 @@
                     <span class="telp"><i class="bi bi-telephone-fill"></i> {{ $m->kontak }}</span>
                     <button type="button" class="btn btn-light salin" data-no="{{ $m->kontak }}" aria-label="Salin nomor {{ $m->nama_perusahaan }}"><i class="bi bi-clipboard"></i></button>
                 @endif
-                <a href="{{ route('mitra.edit', $m) }}">Edit</a>
+                <a href="{{ route('mitra.edit', $m) }}" class="btn btn-sm btn-light border" title="Edit" aria-label="Edit"><i class="bi bi-pencil"></i></a>
                 <form action="{{ route('mitra.destroy', $m) }}" method="POST" class="d-inline"
-                      data-pesan="Hapus kontak {{ $m->nama_perusahaan }}?" onsubmit="return confirm(this.dataset.pesan)">
+                    data-pesan="Hapus kontak {{ $m->nama_perusahaan }}?" onsubmit="return confirm(this.dataset.pesan)">
                     @csrf @method('DELETE')
-                    <button type="submit" class="btn btn-link text-danger p-0">Hapus</button>
+                    <button type="submit" class="btn btn-sm" style="border:1px solid #FECACA; color:#DC2626; background:#FEE2E2;" title="Hapus" aria-label="Hapus"><i class="bi bi-trash"></i></button>
                 </form>
             </div>
         </div>
