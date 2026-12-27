@@ -239,7 +239,6 @@
                                 <div class="name">{{ $user->name ?? 'Guest' }}</div>
                                 <div class="role">{{ $roleLabel }}</div>
                             </div>
-                            <i class="bi bi-chevron-down text-secondary"></i>
                         </div>
                     </div>
                 </div>

@@ -68,7 +68,7 @@ footer a:hover{color:var(--y)}
 <body>
     <nav class="navbar navbar-expand-lg nav-mss sticky-top" id="atas">
         <div class="container">
-            <a class="brand" href="{{ url('/') }}"><img src="{{ asset('images/landing/logo.jpg') }}" alt="Logo MASS"><span>MANGGAR SEGER SARI<small>ORGANIC COCONUT SUGAR</small></span></a>
+            <a class="brand" href="{{ url('/') }}"><img src="{{ asset('images/landing/logo.png') }}" alt="Logo MASS"><span>MANGGARSEGERSARI<small>ORGANIC COCONUT SUGAR</small></span></a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Buka menu"><span class="navbar-toggler-icon"></span></button>
             <div class="collapse navbar-collapse" id="menu">
                 <ul class="navbar-nav mx-auto">

@@ -390,9 +390,9 @@ $jumlahPerluCek = $ringkasan['perlu_cek'] ?? $belumDicek;
                                     <td class="fw-medium text-dark">{{ $po['terkirim'] ?? '-' }}</td>
                                     <td class="text-dark">{{ $po['target'] ?? '-' }}</td>
                                     <td class="text-end">
-                                        <button type="button" class="btn-detail-pill">
+                                        <a href="{{ route('purchase-orders.show', $po['id']) }}" class="btn-detail-pill text-decoration-none d-inline-block">
                                             <i class="bi bi-eye me-1"></i> Detail
-                                        </button>
+                                        </a>
                                     </td>
                                 </tr>
                             @empty

@@ -1,7 +1,11 @@
 <?php
 
 namespace App\Http\Controllers;
+use App\Models\OvenResult;
+use App\Models\PurchaseOrder;
+use App\Models\ProductionStock;
 
+use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 
 class DashboardController extends Controller
@@ -11,41 +15,45 @@ class DashboardController extends Controller
         $search = $request->query('search');
         $status = $request->query('status', 'semua');
 
-        // Data sementara sebelum dihubungkan ke database
-        $ringkasan = [
-            'po_target' => 54.8,
-            'po_terkirim' => 29.0,
-            'po_sisa' => 25.8,
-            'jadwal_terdekat' => 'Senin, 12 Juli 2028',
-            'buyer_terdekat' => 'PT Coco Sugar Indonesia',
-            'vol_terdekat' => '9.0 Ton',
-            'bahan_masuk' => 4.0,
-            'produksi_jadi' => 1.5,
-            'produksi_proses' => 2.5,
-            'perlu_cek' => 67,
-        ];
+        $poAktif = PurchaseOrder::where('status', 'Dalam Proses')->get();
 
-        $daftarPo = collect([
-            [
-                'id' => 1,
-                'nama' => 'PT Coco Sugar Indonesia',
-                'tag' => 'INTL',
-                'kode' => 'Ekspor Internasional #PO-IEC-123',
-                'total' => '72.0 Ton',
-                'terkirim' => '50.0 Ton',
-                'target' => 'Jumat, 19 Januari 2029',
-                'status' => 'proses',
-            ],
-            [
-                'id' => 2,
-                'nama' => 'PT Coco Sugar Indonesia',
-                'tag' => 'INTL',
-                'kode' => 'Ekspor Internasional #PO-IEC-123',
-                'total' => '72.0 Ton',
-                'terkirim' => '50.0 Ton',
-                'target' => 'Jumat, 19 Januari 2029',
-                'status' => 'menunggu',
-            ],
+
+    $poJadwal = $poAktif->whereNotNull('target_ship_date');
+    $terdekat = $poJadwal->filter(fn ($po) => $po->target_ship_date->gte(today()))
+            ->sortBy('target_ship_date')->first()
+        ?? $poJadwal->sortByDesc('target_ship_date')->first();
+
+    $stokHariIni = ProductionStock::whereDate('tanggal', today())->get();
+
+    $target = (float) $poAktif->sum('total_target_ton');
+    $terkirim = (float) $poAktif->sum('shipped_ton');
+
+    $ringkasan = [
+        'po_target' => $target,
+        'po_terkirim' => $terkirim,
+        'po_sisa' => max(0, $target - $terkirim),
+        'jadwal_terdekat' => $terdekat?->target_ship_date->translatedFormat('l, d F Y') ?? '-',
+        'buyer_terdekat' => $terdekat?->buyer_name ?? '-',
+        'vol_terdekat' => $terdekat
+            ? number_format(max(0, $terdekat->total_target_ton - $terdekat->shipped_ton), 1) . ' Ton'
+            : '-',
+        'bahan_masuk' => (float) $stokHariIni->sum('bahan_baku_masuk_ton'),
+        'produksi_jadi' => (float) $stokHariIni->sum('hasil_gula_ton'),
+        'produksi_proses' => (float) $stokHariIni->sum('sisa_bahan_baku_ton'),
+        'perlu_cek' => OvenResult::where('status', 'menunggu')->count(),
+    ];
+
+        $daftarPo = PurchaseOrder::latest()->get()->map(fn (PurchaseOrder $po) => [
+            'id' => $po->id,
+            'nama' => $po->buyer_name,
+            'tag' => $po->category === 'Ekspor' ? 'INTL' : null,
+            'kode' => $po->category . ' #' . $po->contract_number,
+            'total' => number_format((float) $po->total_target_ton, 1) . ' Ton',
+            'terkirim' => number_format((float) $po->shipped_ton, 1) . ' Ton',
+            'target' => $po->target_ship_date?->translatedFormat('l, d F Y') ?? '-',
+            'status' => $po->status === 'Selesai'
+                ? 'selesai'
+                : ((float) $po->shipped_ton > 0 ? 'proses' : 'menunggu'),
         ]);
 
         if ($search) {
@@ -58,32 +66,22 @@ class DashboardController extends Controller
             $daftarPo = $daftarPo->where('status', $status);
         }
 
-        $verifikasiList = [
-            [
-                'id' => 10,
-                'judul' => 'Hasil Oven #10',
-                'waktu' => '12.11 WIB',
-                'waktu_detail' => 'Hari Ini, 10:30 WIB',
-                'jumlah' => '100',
-                'satuan' => 'Ton',
-                'produk' => 'Gula Nira Kelapa Aren',
-                'operator' => 'Pak Handoyono',
-                'jabatan' => 'Operator Mesin Oven',
-                'verified' => false,
-            ],
-            [
-                'id' => 11,
-                'judul' => 'Hasil Oven #11',
-                'waktu' => '14.11 WIB',
-                'waktu_detail' => 'Hari Ini, 14:11 WIB',
-                'jumlah' => '10',
-                'satuan' => 'Ton',
-                'produk' => 'Gula Nira Kelapa Aren',
-                'operator' => 'Pak Mulyono',
-                'jabatan' => 'Operator Mesin Oven',
-                'verified' => false,
-            ],
-        ];
+        $verifikasiList = OvenResult::where('status', 'menunggu')
+        ->latest()
+        ->take(5)
+        ->get()
+        ->map(fn (OvenResult $oven) => [
+            'id' => $oven->id,
+            'judul' => 'Hasil Oven #' . $oven->id,
+            'waktu' => substr($oven->waktu, 0, 5) . ' WIB',
+            'waktu_detail' => $oven->tanggal->translatedFormat('d F Y') . ', ' . substr($oven->waktu, 0, 5) . ' WIB',
+            'jumlah' => (float) $oven->hasil_oven_ton,
+            'satuan' => 'Ton',
+            'produk' => $oven->varian,
+            'operator' => $oven->operator,
+            'jabatan' => 'Operator Mesin Oven',
+            'verified' => false,
+        ]);
         
         $stateMap = session('supervisor_verifikasi_state', []);
         $offset = (int) session('supervisor_perlu_cek_offset', 0);
@@ -105,54 +103,31 @@ class DashboardController extends Controller
 
     public function verifikasi(Request $request, $id)
     {
-        $verifikasiState = session('supervisor_verifikasi_state', []);
-        $wasProcessed = isset($verifikasiState[$id]);
-
-        $verifikasiState[$id] = [
-            'status'      => 'approved',
-            'verified_by' => 'Supervisor ' . ($request->user()->name ?? 'Ade'),
-            'catatan'     => $request->input('catatan'),
-        ];
-        
-        $offset = (int) session('supervisor_perlu_cek_offset', 0);
-         if (!$wasProcessed) {
-            $offset++;
-            }
-        
-        session([
-            'supervisor_verifikasi_state'   => $verifikasiState,
-            'supervisor_perlu_cek_offset' => $offset,
-        ]);
-        
-        return redirect()
-        ->route('supervisor.dashboard')
-        ->with('success', 'Proses Verifikasi data berhasil');
+        return $this->prosesVerifikasi($request, $id, 'terverifikasi', 'Proses Verifikasi data berhasil');
         }
         
         public function revisi(Request $request, $id)
         {
-            $verifikasiState = session('supervisor_verifikasi_state', []);
-            $wasProcessed = isset($verifikasiState[$id]);
-            
-            $verifikasiState[$id] = [
-                'status'      => 'revised',
-                'verified_by' => 'Supervisor ' . ($request->user()->name ?? 'Ade'),
-                'catatan'     => $request->input('catatan'),
-            ];
-            
-            $offset = (int) session('supervisor_perlu_cek_offset', 0);
-            if (!$wasProcessed) {
-                $offset++;
-                }
-                
-            session([
-                'supervisor_verifikasi_state'   => $verifikasiState,
-                'supervisor_perlu_cek_offset' => $offset,
-            ]);
-            
-            return redirect()
-             ->route('supervisor.dashboard')
-             ->with('success', 'Laporan selisih / revisi berhasil dikirim');
+            return $this->prosesVerifikasi($request, $id, 'ditolak', 'Laporan selisih / revisi berhasil dikirim');
         
+    }
+
+    private function prosesVerifikasi(Request $request, $id, string $status, string $pesan)
+    {
+        $request->validate(['catatan' => 'nullable|string|max:250']);
+
+        $oven = OvenResult::findOrFail($id);
+        $oven->status = $status;
+
+        if ($request->filled('catatan')) {
+            $oven->keterangan = Str::limit(
+                trim($oven->keterangan . ' | Catatan supervisor: ' . $request->input('catatan')),
+                490
+            );
+        }
+
+        $oven->save();
+
+        return redirect()->route('supervisor.dashboard')->with('success', $pesan);
     }
 }

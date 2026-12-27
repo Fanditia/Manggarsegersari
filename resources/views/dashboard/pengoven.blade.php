@@ -101,8 +101,8 @@
     </div>
 
     <div class="d-flex justify-content-between align-items-center mt-3 flex-wrap gap-2">
-        <small class="text-muted">Menampilkan {{ $ovens->firstItem() ?? 0 }} dari {{ $ovens->total() }} data hasil oven</small>
-        {{ $ovens->links() }}
+        <small class="text-muted">Menampilkan {{ $ovens->count() }} dari {{ $ovens->total() }} data hasil oven</small>
+        {{ $ovens->links('partials.pagination') }}
     </div>
 </div>
 

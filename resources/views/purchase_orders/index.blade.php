@@ -34,7 +34,7 @@
         </div>
         <div class="col-md-4">
             <div class="stat-card">
-                <div class="stat-label">Siap Muat</div>
+                <div class="stat-label">Siap di Muat</div>
                 <div class="stat-value">{{ number_format($siapMuatEkspor, 1) }} <span class="stat-unit">Ton</span></div>
             </div>
         </div>
@@ -117,8 +117,8 @@
         </div>
         <div class="col-md-4">
             <div class="stat-card">
-                <div class="stat-label">Distribusi</div>
-                <div class="stat-value" style="font-size: 18px;">Pengiriman</div>
+                <div class="stat-label">Siap di Muat</div>
+                <div class="stat-value">{{ number_format($siapMuatEkspor, 1) }} <span class="stat-unit">Ton</span></div>
             </div>
         </div>
         <div class="col-md-4">

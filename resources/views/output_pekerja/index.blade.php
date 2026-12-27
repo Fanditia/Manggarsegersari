@@ -85,7 +85,7 @@
                         <td class="text-end">{{ $fmt($r->hasil_kg) }} Kg</td>
                         <td>{{ $rp($r->tarif_per_kg) }} / Kg</td>
                         <td class="text-end fw-bold">{{ $rp($r->total_upah) }}</td>
-                        <td><a href="#" class="btn-detail" data-item="{{ json_encode($item) }}" data-bs-toggle="modal" data-bs-target="#modalDetail">Detail</a></td>
+                        <td><a href="#" class="btn-detail d-inline-flex align-items-center gap-1 px-2 py-1 border rounded" style="border-color:#D1D5DB !important; color:#374151; font-size:12px; text-decoration:none;" data-item="{{ json_encode($item) }}" data-bs-toggle="modal" data-bs-target="#modalDetail"><i class="bi bi-eye"></i> Detail</a></td>
                     </tr>
                 @empty
                     <tr><td colspan="6" class="text-center text-secondary py-4">Belum ada catatan pada tanggal ini. Klik "Tambah Data Harian".</td></tr>
@@ -196,8 +196,8 @@
         </div>
         <div class="modal-footer">
             <button type="button" class="btn btn-light" data-bs-dismiss="modal">Tutup</button>
-            <button type="button" class="btn btn-outline-primary" id="btnEdit">Edit</button>
-            <button type="button" class="btn btn-outline-danger" id="btnHapus">Hapus</button>
+            <button type="button" class="btn btn-sm btn-light border" id="btnEdit" title="Edit" aria-label="Edit"><i class="bi bi-pencil"></i></button>
+            <button type="button" class="btn btn-sm" style="border:1px solid #FECACA; color:#DC2626; background:#FEE2E2;" id="btnHapus" title="Hapus" aria-label="Hapus"><i class="bi bi-trash"></i></button>
         </div>
     </div></div>
 </div>

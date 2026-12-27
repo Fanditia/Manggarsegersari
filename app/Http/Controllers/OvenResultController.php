@@ -118,4 +118,9 @@ class OvenResultController extends Controller
 
         return view('oven.riwayat', compact('ovens', 'namaBulan', 'filterBulan', 'filterTahun'));
     }
+
+    public function apiIndex()
+    {
+        return response()->json(\App\Models\OvenResult::orderByDesc('tanggal')->get());
+    }
 }

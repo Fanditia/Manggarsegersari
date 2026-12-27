@@ -124,4 +124,10 @@ class TransactionController extends Controller
             ->route('transaksi-keuangan.index')
             ->with('success', 'Transaksi telah berhasil dihapus dari daftar.');
     }
+
+    public function apiIndex()
+    {
+        return response()->json(\App\Models\Transaction::orderByDesc('transaction_date')->get());
+    }
+
 }
