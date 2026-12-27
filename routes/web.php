@@ -162,4 +162,5 @@ Route::middleware(['auth', 'role:supervisor'])->group(function () {
     // Laporan Rekapitulasi Owner
     Route::get('/laporan-rekapitulasi', [LaporanRekapitulasiController::class, 'index'])->name('laporan.index');
     Route::get('/laporan-rekapitulasi/export', [LaporanRekapitulasiController::class, 'export'])->name('laporan.export');
+    
 });
