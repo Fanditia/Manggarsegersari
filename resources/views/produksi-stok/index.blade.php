@@ -10,7 +10,7 @@
     </div>
     <div class="d-flex gap-2">
         <a href="{{ route('produksi-stok.csv') }}" class="btn btn-outline-secondary fw-semibold">
-            <i class="bi bi-file-earmark-text"></i> Ekspor Laporan (CSV)
+            <i class="bi bi-file-earmark-text"></i> Ekspor Laporan
         </a>
         <button type="button" class="btn-accent" data-bs-toggle="modal" data-bs-target="#modalTambah">
             <i class="bi bi-plus-lg"></i> Tambah Produk Baru
