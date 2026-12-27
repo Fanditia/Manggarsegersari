@@ -38,13 +38,15 @@
                         <td class="text-end">Rp {{ number_format($p->tarif_upah, 0, ',', '.') }}</td>
                         <td><span class="status-pill {{ $p->aktif ? 'status-terverifikasi' : 'status-menunggu' }}">{{ $p->aktif ? 'Aktif' : 'Nonaktif' }}</span></td>
                         <td>
-                            <a href="{{ route('pekerja.edit', $p) }}" class="me-3">Edit</a>
-                            <form action="{{ route('pekerja.destroy', $p) }}" method="POST" class="d-inline"
-                                  data-pesan="Hapus pekerja {{ $p->nama }}? Pekerja yang sudah punya catatan output tidak dapat dihapus."
-                                  onsubmit="return confirm(this.dataset.pesan)">
-                                @csrf @method('DELETE')
-                                <button type="submit" class="btn btn-link text-danger p-0">Hapus</button>
-                            </form>
+                            <div class="d-inline-flex gap-1">
+                                <a href="{{ route('pekerja.edit', $p) }}" class="btn btn-sm btn-light border" title="Edit" aria-label="Edit"><i class="bi bi-pencil"></i></a>
+                                <form action="{{ route('pekerja.destroy', $p) }}" method="POST" class="d-inline"
+                                    data-pesan="Hapus pekerja {{ $p->nama }}? Pekerja yang sudah punya catatan output tidak dapat dihapus."
+                                    onsubmit="return confirm(this.dataset.pesan)">
+                                    @csrf @method('DELETE')
+                                    <button type="submit" class="btn btn-sm" style="border:1px solid #FECACA; color:#DC2626; background:#FEE2E2;" title="Hapus" aria-label="Hapus"><i class="bi bi-trash"></i></button>
+                                </form>
+                            </div>
                         </td>
                     </tr>
                 @empty
