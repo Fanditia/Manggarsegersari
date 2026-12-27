@@ -14,6 +14,7 @@ class DatabaseSeeder extends Seeder
             ProductionStockSeeder::class,
             OvenResultSeeder::class,
             PurchaseOrderSeeder::class,
+            TransactionSeeder::class,
         ]);
     }
 }
