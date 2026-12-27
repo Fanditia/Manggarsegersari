@@ -3,8 +3,11 @@
     frankenphp
 }
 
-:{$PORT:80} {
+:{$PORT} {
     root * /app/public
     encode zstd br gzip
-    php_server
+
+    php_server {
+        try_files {path} index.php
+    }
 }
