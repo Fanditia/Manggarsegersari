@@ -13,4 +13,5 @@ Route::get('/pekerja', [PekerjaController::class, 'apiIndex']);
 Route::get('/mitra', [MitraController::class, 'apiIndex']);
 Route::get('/produksi-harian', [ProductionStockController::class, 'apiIndex']);
 Route::get('/purchase-orders', [PurchaseOrderController::class, 'apiIndex']);
+Route::get('/hasil-oven', [PurchaseOrderController::class, 'apiIndex']);
 Route::get('/transaksi-keuangan', [PurchaseOrderController::class, 'apiIndex']);
