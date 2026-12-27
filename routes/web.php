@@ -1,11 +1,14 @@
 <?php
 use App\Http\Controllers\AuthController;
-use App\Http\Controllers\RegisterController;
-use App\Http\Controllers\OutputPekerjaController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\MitraController;
+use App\Http\Controllers\OutputPekerjaController;
 use App\Http\Controllers\PekerjaController;
 use App\Http\Controllers\ProductionStockController;
 use App\Http\Controllers\PurchaseOrderController;
+use App\Http\Controllers\RegisterController;
+use App\Http\Controllers\TransactionController;
+use App\Http\Controllers\LaporanRekapitulasiController;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
@@ -127,10 +130,6 @@ Route::middleware('auth')->get('/dashboard', function (Request $request) {
     return redirect($target === '/dashboard' ? '/pengoven/home' : $target);
 })->name('dashboard');
 
-Route::middleware(['auth', 'role:supervisor'])->get('/supervisor/dashboard', function () {
-    return view()->exists('dashboard.supervisor') ? view('dashboard.supervisor') : 'Dashboard Supervisor';
-})->name('supervisor.dashboard');
-
 Route::middleware(['auth', 'role:pengoven'])->group(function () {
     Route::get('/pengoven/home', [App\Http\Controllers\OvenResultController::class, 'index'])->name('pengoven.home');
     Route::get('/pengoven/riwayat', [App\Http\Controllers\OvenResultController::class, 'riwayat'])->name('oven.riwayat');
@@ -147,4 +146,22 @@ Route::get('produksi-stok/csv', [ProductionStockController::class, 'exportCsv'])
 Route::resource('produksi-stok', ProductionStockController::class);
 // Route M5
 Route::resource ('purchase-orders', PurchaseOrderController::class);
+});
+
+
+// Route M6 (Dashboard Supervisor)
+Route::middleware(['auth', 'role:supervisor'])->group(function () {
+    Route::get('/supervisor/dashboard', [DashboardController::class, 'index'])->name('supervisor.dashboard');
+    Route::get('/beranda', fn (Request $request) => redirect()->route('supervisor.dashboard', $request->query()))->name('beranda');
+    Route::post('/verifikasi/{id}', [DashboardController::class, 'verifikasi'])->name('data.verifikasi');
+    Route::post('/verifikasi/{id}/revisi', [DashboardController::class, 'revisi'])->name('data.revisi');
+
+    // Catatan Transaksi
+    Route::resource('transaksi-keuangan', TransactionController::class)
+        ->only(['index', 'store', 'update', 'destroy'])
+        ->names('transaksi-keuangan');
+    
+    // Laporan Rekapitulasi Owner
+    Route::get('/laporan-rekapitulasi', [LaporanRekapitulasiController::class, 'index'])->name('laporan.index');
+    Route::get('/laporan-rekapitulasi/export', [LaporanRekapitulasiController::class, 'export'])->name('laporan.export');
 });
