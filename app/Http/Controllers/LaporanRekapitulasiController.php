@@ -102,34 +102,27 @@ class LaporanRekapitulasiController extends Controller
         $balance = $income - $expense;
 
         if ($validated['format'] === 'xlsx') {
-            $filename = "rekap-laporan-{$validated['period']}.csv";
-            $headers  = [
-                'Content-Type'        => 'text/csv; charset=UTF-8',
-                'Content-Disposition' => "attachment; filename=\"{$filename}\"",
+            $rows = [
+                ["Laporan Rekapitulasi - {$label}"],
+                ['Tanggal', 'Tipe', 'Kategori', 'Keterangan', 'Nominal (Rp)'],
             ];
 
-            $callback = function () use ($transactions, $income, $expense, $balance, $label) {
-                $out = fopen('php://output', 'w');
-                fprintf($out, chr(0xEF) . chr(0xBB) . chr(0xBF));
-                fputcsv($out, ["Laporan Rekapitulasi - {$label}"]);
-                fputcsv($out, ['Tanggal', 'Tipe', 'Kategori', 'Keterangan', 'Nominal (Rp)']);
-                foreach ($transactions as $trx) {
-                    fputcsv($out, [
-                        Carbon::parse($trx->transaction_date)->format('d/m/Y'),
-                        $trx->type === 'income' ? 'Pemasukan' : 'Pengeluaran',
-                        $trx->category,
-                        $trx->description,
-                        (int) $trx->amount,
-                    ]);
-                }
-                fputcsv($out, []);
-                fputcsv($out, ['Total Pemasukan', (int) $income]);
-                fputcsv($out, ['Total Pengeluaran', (int) $expense]);
-                fputcsv($out, ['Saldo Periode', (int) $balance]);
-                fclose($out);
-            };
+            foreach ($transactions as $trx) {
+                $rows[] = [
+                    Carbon::parse($trx->transaction_date)->format('d/m/Y'),
+                    $trx->type === 'income' ? 'Pemasukan' : 'Pengeluaran',
+                    $trx->category,
+                    $trx->description,
+                    (int) $trx->amount,
+                ];
+            }
 
-            return response()->stream($callback, 200, $headers);
+            $rows[] = [];
+            $rows[] = ['Total Pemasukan', (int) $income];
+            $rows[] = ['Total Pengeluaran', (int) $expense];
+            $rows[] = ['Saldo Periode', (int) $balance];
+
+            return \App\Support\SimpelXlsx::download("rekap-laporan-{$validated['period']}.xlsx", $rows);
         }
 
         $pdf = Pdf::loadView('laporan.audit-print', compact(
